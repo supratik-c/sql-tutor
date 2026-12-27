@@ -1,0 +1,37 @@
+# 0002: Answer checks
+
+**Status:** Accepted (2026-12-24)
+
+## Context
+
+Many different queries can answer one question correctly, so a comparison of SQL text does not work.
+A wrong answer often causes no SQL error. The site must therefore handle three outcomes: an SQL error, a wrong result, and a correct result.
+
+## Decision
+
+Each question is data, not code. [ADR 0007](0007-lesson-format.md) shows the file format. A question uses one or more of these checks:
+
+| Check | Use | Method |
+| --- | --- | --- |
+| Result | `SELECT` | Compare the rows with the rows of the reference solution. |
+| State | `INSERT`, `UPDATE`, `DELETE` | Run the answer, then compare the tables. |
+| Structure | `CREATE`, `ALTER` | Compare the tables, columns, types, and constraints with those of the reference solution. |
+| Construct | Only if the concept requires it | Verify that the answer uses, for example, a join. |
+
+Rules for the result check:
+
+- Ignore the row order, unless the question asks for an order.
+- Compare columns by position. Ignore the column names, unless the question asks for an alias.
+- Run the answer on a second, hidden data set. This finds answers that are correct only by chance.
+
+## Alternatives
+
+- **Compare SQL text:** rejects correct answers.
+- **Custom test code for each question:** flexible, but slower to write and harder to review. Add it only if the checks above are not sufficient.
+- **An AI model as judge:** needs a server or an API key, and its results can vary.
+
+## Consequences
+
+- An automated test can run every reference solution in Node.js, because PGlite also runs there.
+- The checker must build the [start state of the question](0007-lesson-format.md) before each check. A rollback is not safe, because the learner can run `COMMIT`. A rebuild with 50 students took about 5 ms in Node.js.
+- The solutions are visible in the source of the page. This is acceptable for a learning tool.

@@ -1,0 +1,84 @@
+# Project setup
+
+**Status:** Draft (2026-12-24)
+**Needs:** Nothing
+**Decisions:** [ADR 0005](../adrs/0005-site-build.md), [ADR 0006](../adrs/0006-ui-library.md), [ADR 0011](../adrs/0011-hosting.md)
+
+## Goal
+
+Each merge to the `main` branch is tested and published automatically. All later features start from this base.
+
+## Scope
+
+**Included:** the project files, the test tools, the pipeline in GitHub Actions, and an almost empty page on GitHub Pages.
+
+**Not included:** the SQL engine, the lesson content, the design of the site, and Cloudflare.
+
+## Details
+
+Folders:
+
+```text
+content/        lessons and databases
+src/engine/     database and Web Worker
+src/checker/    comparison of results
+src/progress/   saved progress
+src/ui/         React screens
+pipeline/       content validation and tests
+e2e/            browser tests
+```
+
+The file `src/config.ts` contains the settings that we expect to change, such as the limits in [sql-engine-and-check.md](sql-engine-and-check.md). Do not write these values in other files.
+
+Only `src/ui/` can import React. A lint rule enforces this.
+
+| Tool | Use |
+| --- | --- |
+| npm, with a lock file | Packages |
+| Vite, React, TypeScript in strict mode | Site |
+| Vitest | Fast tests in Node.js |
+| Playwright with Chromium | Browser tests |
+| ESLint with the React Hooks rules | Finds common errors in generated code |
+
+Commands: `npm run dev`, `npm run lint`, `npm test`, `npm run test:e2e`, and `npm run build`.
+
+The GitHub Actions workflow has these steps:
+
+1. For each push and pull request: install, lint, check types, run the tests, build, and run the browser tests on the build.
+2. For each merge or push to `main`: publish the tested build to GitHub Pages.
+
+Known settings for Vite, from our tests with PGlite:
+
+- `base: './'`, so that one build works on both hosts
+- `worker: { format: 'es' }`
+- `optimizeDeps: { exclude: ['@electric-sql/pglite'] }`
+
+## Edge cases
+
+| Case | Expected behaviour |
+| --- | --- |
+| A test fails on `main` | The workflow does not publish. The earlier version stays online. |
+| Someone opens the site with an unknown `#` address | The page shows a "not found" message with a link to the start. |
+
+## Steps
+
+1. Create the project files and the empty page.
+2. Add the lint rules and one example test of each type.
+3. Add the workflow.
+4. The owner selects "GitHub Actions" as the source in the GitHub Pages settings.
+
+## Done when
+
+- [ ] A merge to `main` publishes the page (open the public address).
+- [ ] A failed test prevents publication (test this on a branch and with the workflow conditions).
+- [ ] An import of React in `src/engine/` causes a lint error (lint).
+- [ ] The README explains how to install, run, and test the project (follow the steps in a new copy).
+
+## Documents to update
+
+- `README.md`: the commands. The last sentence of the introduction is incomplete, so ask the owner for the correct text.
+- [product-index.md](../product-index.md): links from each part to its folder
+
+## Open questions
+
+None.
