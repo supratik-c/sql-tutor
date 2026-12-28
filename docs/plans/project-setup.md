@@ -24,11 +24,19 @@ src/engine/     database and Web Worker
 src/checker/    comparison of results
 src/progress/   saved progress
 src/ui/         React screens
-pipeline/       content validation and tests
-e2e/            browser tests
+pipeline/       validation of the real content
+tests/unit/     fast tests in Node.js
+tests/e2e/      tests that need a real browser
 ```
 
 The file `src/config.ts` contains the settings that we expect to change, such as the limits in [sql-engine-and-check.md](sql-engine-and-check.md). Do not write these values in other files.
+
+The [test rules](../../AGENTS.md#test-rules) define what to test. Vitest reads only `tests/unit/`, and Playwright reads only `tests/e2e/`. Start with one file for each module, such as `checker.test.ts`.
+
+This plan adds one test of each type:
+
+- **Unit test:** the function that reads the `#` address reports an unknown address.
+- **Browser test:** the built page loads without an error. The test does not verify the text.
 
 Only `src/ui/` can import React. A lint rule enforces this.
 
@@ -72,8 +80,8 @@ Known settings for Vite, from our tests with PGlite:
 
 ## Steps
 
-1. Create the project files and the empty page. The npm files and the packages exist since 2026-12-28. The tool configuration, the commands, and the page do not exist yet.
-2. Add the lint rules and one example test of each type.
+1. Create the project files and the empty page. The npm files and the packages exist since 2026-12-28. The page, the Vite configuration, `npm run build`, and `npm run preview` also exist. The other tool configuration and commands do not exist yet.
+2. Add the lint rules and the two tests from "Details".
 3. Add the workflow.
 4. The owner selects "GitHub Actions" as the source in the GitHub Pages settings.
 

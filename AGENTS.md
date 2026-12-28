@@ -7,7 +7,7 @@ Start with [docs/product-index.md](docs/product-index.md). It contains the visio
 | Topic | Location |
 | --- | --- |
 | Product vision and architecture overview | [docs/product-index.md](docs/product-index.md) |
-| Ideas that are not yet accepted | [docs/ideas.md](docs/ideas.md) |
+| Ideas that are not yet accepted | [docs/ideas/](docs/ideas/README.md) |
 | Agreed features, their status, and their details | [docs/plans/](docs/plans/README.md) |
 | Decisions and their reasons | [docs/adrs/](docs/adrs/README.md) |
 | Rules for agents | This file |
@@ -21,6 +21,40 @@ Start with [docs/product-index.md](docs/product-index.md). It contains the visio
 - Do not describe the code in detail in `docs/`. The code is the source of truth for the implementation.
 - Do not treat an idea, a proposal, or an open question as a decision. Ask the owner.
 - Record conclusions in `docs/`, not trails of thought.
+
+## Test rules
+
+A test must fail only when the behaviour of our code is wrong. A change to a lesson, a text, a setting, or the appearance must not break a test.
+
+### Decide if a test is necessary
+
+Write a test only if the answer to each question is yes:
+
+1. Is the behaviour in our own code, in `src/` or `pipeline/`?
+2. Will the test still pass after a change to the content, the texts, the settings, or the appearance?
+3. Can you name a realistic error that only this test finds? TypeScript, ESLint, the content pipeline, and the other tests must not find it already.
+
+If you are not sure, do not write the test. Tell the owner what is not tested.
+
+| Test | Do not test |
+| --- | --- |
+| Functions that other modules use, in the engine, the checker, the progress store, and the pipeline | Private helper functions. Test them through the function that uses them. |
+| Each different result of a function, and each edge case in the plan | More examples of the same result |
+| Interactive behaviour of a reusable component, such as "the next hint opens" | Components that only show data, styles, layout, and snapshots |
+| The main path of the learner: Run, a wrong Submit, a correct Submit, and the next question | Each lesson or each question on the site |
+| The rules of the pipeline, with invented content | Real files in `content/`. `npm run content` verifies them. |
+| Data that our code returns, such as `problem: 'missing-rows'` | The exact text of lessons, labels, and messages |
+| The effect of a limit, with a small value that the test supplies | The values in `src/config.ts` |
+| Our use of a package, if an error there changes a result | The package itself, and the configuration of tools |
+
+### Write a test
+
+- Put a test in `tests/unit/`. Use `tests/e2e/` only if the behaviour needs a real browser.
+- Use small invented data in the test. Do not read `content/` or `src/config.ts`.
+- In a browser test, find an element by its role. If its text can change, use `data-testid`.
+- When you correct an error in core behaviour, add one test that reproduces the error.
+- Add a folder, a helper, or a test tool only when two tests need it.
+- There is no coverage target. These rules have priority over a skill that asks for more tests.
 
 ## Writing guidelines
 

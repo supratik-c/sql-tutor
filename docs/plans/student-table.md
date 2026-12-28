@@ -69,20 +69,19 @@ Both data sets must contain these cases:
 | --- | --- |
 | A name with a comma or an apostrophe | The CSV file has quotes where necessary, and the name loads correctly. |
 | A year of 9, text in the `age` column, or a date such as `14/03/2007` | The pipeline stops, and names the file and the line. |
-| A new wrong age by mistake | The test for the number of wrong ages fails. |
 
 ## Steps
 
 1. Add the table to `schema.sql`.
 2. Create the visible data, then the hidden data.
-3. Add the test for the cases above.
+3. Verify the cases above with SQL queries. Do not add a permanent test, because the data can change.
 
 ## Done when
 
 - [ ] Both data sets load without an error (pipeline).
-- [ ] A test finds each case above in both data sets (pipeline).
-- [ ] A test finds exactly 4 wrong ages in the visible data and 3 in the hidden data (pipeline).
-- [ ] The first 10 rows have no wrong age, in both data sets (pipeline).
+- [ ] Both data sets contain each case above (manual step, with SQL queries).
+- [ ] The visible data has exactly 4 wrong ages, and the hidden data has 3 (manual step, with an SQL query).
+- [ ] The first 10 rows have no wrong age, in both data sets (manual step, with an SQL query).
 - [ ] The owner read the visible names and found no real or unsuitable name (manual step).
 
 ## Documents to update

@@ -60,7 +60,7 @@ We tested the table definition in PGlite.
 ## Done when
 
 - [ ] The pipeline loads both data sets without an error (pipeline).
-- [ ] A test verifies that both data sets contain each case in the list above (pipeline).
+- [ ] Both data sets contain each case in the list above (manual step, with SQL queries).
 - [ ] All the existing lessons still pass (pipeline).
 
 ## Documents to update

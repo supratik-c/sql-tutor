@@ -63,12 +63,12 @@ The hidden data has 12 courses with different titles, and also includes science 
 
 1. Add the table to `schema.sql`.
 2. Create the visible data, then the hidden data.
-3. Add the test for the cases above.
+3. Verify the cases above with SQL queries. Do not add a permanent test, because the data can change.
 
 ## Done when
 
 - [ ] Both data sets load without an error (pipeline).
-- [ ] A test finds each case in the list above, in both data sets (pipeline).
+- [ ] Both data sets contain each case in the list above (manual step, with SQL queries).
 
 ## Documents to update
 

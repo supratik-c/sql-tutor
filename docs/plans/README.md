@@ -5,7 +5,7 @@ This file is also the tracker for the features of the site.
 
 ## Rules
 
-- A plan is about one specific feature. A general architecture decision belongs in an [ADR](../adrs/README.md). An idea that the owner has not accepted belongs in [ideas.md](../ideas.md).
+- A plan is about one specific feature. A general architecture decision belongs in an [ADR](../adrs/README.md). An idea that the owner has not accepted belongs in [ideas/](../ideas/README.md).
 - Copy [TEMPLATE.md](TEMPLATE.md) to start a plan. Use a short file name, such as `enrolment-table.md`.
 - Keep a plan small enough to build and verify in one piece of work. If it is too large, divide it.
 - Link to the ADRs. Do not repeat them. If a plan needs a new architecture decision, write the ADR first.
@@ -29,7 +29,7 @@ This folder is the only location for designs and plans. If a tool or a skill pro
 ## Complete a plan
 
 1. Verify each item in "Done when".
-2. Move the lasting facts to the documents that the plan lists.
+2. Move the lasting facts to the documents that the plan lists, such as ADRs, the product index, or the user documentation.
 3. Change the status in the tracker to Done, and replace the plan link with a link to the code.
 4. Delete the plan file in the same change.
 
@@ -66,4 +66,4 @@ These notes help the author of each plan. A proposal is not a decision, so ask t
 | Progress | [ADR 0003](../adrs/0003-progress-storage.md), [ADR 0011](../adrs/0011-hosting.md) | **Question:** what happens to later completed questions if we add a new question before them? |
 | Next lessons | [ADR 0007](../adrs/0007-lesson-format.md) | The owner did not confirm the [curriculum](../product-index.md#proposed-curriculum). |
 | Cloudflare | [ADR 0011](../adrs/0011-hosting.md) | The owner must register the domain. |
-| Data changes | [ADR 0002](../adrs/0002-answer-checking.md), [ADR 0008](../adrs/0008-run-and-submit.md) | [ideas.md](../ideas.md#tests-in-the-question-file) contains optional tests for the question file. |
+| Data changes | [ADR 0002](../adrs/0002-answer-checking.md), [ADR 0008](../adrs/0008-run-and-submit.md) | **Idea, not accepted:** [tests in the question file](../ideas/question-file-tests.md). |

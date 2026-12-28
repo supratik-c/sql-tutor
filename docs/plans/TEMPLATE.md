@@ -30,7 +30,7 @@
 
 ## Done when
 
-<A checklist of results that a person or a test can verify. State how to verify each one.>
+<A checklist of results that a person or a test can verify. State how to verify each one. Add an automated test only if the [test rules](../../AGENTS.md#test-rules) permit it. If not, use a manual step.>
 
 - [ ] <result> (<test, or manual step>)
 

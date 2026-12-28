@@ -5,6 +5,10 @@
   "description": "A website that teaches SQL through practice",
   "license": "MIT",
   "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview"
+  },
   "devEngines": {
     "runtime": {
       "name": "node",

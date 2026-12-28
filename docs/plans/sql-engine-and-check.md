@@ -35,7 +35,7 @@ The engine has these operations:
 - The comparison uses the position of the columns, and counts repeated rows.
 - The engine returns each value as the text from PostgreSQL, and `NULL` as `null`. The default of PGlite changes a `date` into a JavaScript date with a time. The learner must see `2007-03-14`.
 
-Limits, as constants in `src/config.ts`:
+The engine receives its limits as inputs, so that a test can use small values. The site supplies them from the constants in `src/config.ts`:
 
 | Constant | Value | Meaning |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ We used PGlite 0.6.4 in Node.js 24 and in headless Chromium. If you use a later 
 - [ ] Tests cover each operation, each difference for a `result` check, and each edge case above (Vitest and Playwright).
 - [ ] The example with two students of the same age passes in both orders (Vitest).
 - [ ] A date appears as `2007-03-14`, in two different browser time zones (Playwright).
-- [ ] A result of 250 rows has three pages, and a changed constant changes the pages (Vitest).
+- [ ] A result of 5 rows has three pages if the page size is 2 (Vitest).
 - [ ] Submit does not change the database of the learner (Vitest).
 - [ ] An endless query stops, and the next query works (Playwright).
 - [ ] We measured the start time on the computer of the first learner, in Chrome or Edge (manual step).

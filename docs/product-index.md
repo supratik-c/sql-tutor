@@ -5,7 +5,7 @@ It links to decisions, plans, and code. It does not repeat them.
 
 - [adrs/](adrs/README.md): architecture decisions
 - [plans/](plans/README.md): agreed features that are not yet complete, and the feature tracker
-- [ideas.md](ideas.md): ideas that are not yet accepted
+- [ideas/](ideas/README.md): ideas that are not yet accepted
 
 **Status:** planning. The repository contains no product code.
 

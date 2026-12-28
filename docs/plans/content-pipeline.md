@@ -23,6 +23,12 @@ The owner can add or change a lesson with only content files. An error in the co
 - The load order of the tables is their creation order in the database. The pipeline reads this order from PostgreSQL, so nobody must list it.
 - [sql-engine-and-check.md](sql-engine-and-check.md) contains the results of our tests with `COPY` and the load order.
 
+The content folder is an input of the pipeline and of the Vite plugin. The [test rules](../../AGENTS.md#test-rules) do not permit tests that read `content/`, so the tests use `tests/fixtures/content/`:
+
+- This folder contains one small, valid example with invented content.
+- Each test for an error changes one file in a temporary copy of this folder.
+- The browser tests for lessons use a separate build with this content. The published build contains only the real content.
+
 The validation reports these errors:
 
 | Files | Errors |
@@ -56,8 +62,8 @@ Each message contains the file path, the problem, and the PostgreSQL error, if t
 
 ## Done when
 
-- [ ] A test with incorrect content exists for each error above, and verifies the message (Vitest).
-- [ ] A new test lesson appears on the site without a change to the code (Playwright).
+- [ ] A test with incorrect content exists for each error above, and verifies the file path and the type of error (Vitest).
+- [ ] A new lesson in the test content appears on the site without a change to the code (Playwright).
 - [ ] The complete run for the first lessons needs less than 30 seconds (workflow log).
 
 ## Documents to update
