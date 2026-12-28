@@ -1,0 +1,21 @@
+# Packages
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Logs
+*.log
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+*.local

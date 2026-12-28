@@ -40,12 +40,22 @@ Only `src/ui/` can import React. A lint rule enforces this.
 | Playwright with Chromium | Browser tests |
 | ESLint with the React Hooks rules | Finds common errors in generated code |
 
+TypeScript stays at version 6, because `typescript-eslint` still needs it. Update to version 7 when `typescript-eslint` [works with version 7 alone](https://github.com/typescript-eslint/typescript-eslint/issues/13496). Do not use the `ignoreDeprecations` option, because version 7 removed the options that it permits.
+
+The file [.npmrc](../../.npmrc) contains the security settings for npm and their reasons.
+
 Commands: `npm run dev`, `npm run lint`, `npm test`, `npm run test:e2e`, and `npm run build`.
 
 The GitHub Actions workflow has these steps:
 
 1. For each push and pull request: install, lint, check types, run the tests, build, and run the browser tests on the build.
 2. For each merge or push to `main`: publish the tested build to GitHub Pages.
+
+Security of the workflow (proposal, not confirmed by the owner):
+
+- Install with `npm ci`, and then run `npm audit signatures`.
+- Pin each action to a full commit hash.
+- Give each job only the permissions that it needs. Only the publication job can write to GitHub Pages.
 
 Known settings for Vite, from our tests with PGlite:
 
@@ -62,7 +72,7 @@ Known settings for Vite, from our tests with PGlite:
 
 ## Steps
 
-1. Create the project files and the empty page.
+1. Create the project files and the empty page. The npm files and the packages exist since 2026-12-28. The tool configuration, the commands, and the page do not exist yet.
 2. Add the lint rules and one example test of each type.
 3. Add the workflow.
 4. The owner selects "GitHub Actions" as the source in the GitHub Pages settings.
