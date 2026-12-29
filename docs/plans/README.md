@@ -39,7 +39,7 @@ The order of the stages is a proposal. "No plan" means that somebody must write 
 
 | Stage | Feature | Status | Plan |
 | --- | --- | --- | --- |
-| 1. Foundation | Project setup, tests, and GitHub Pages | Draft | [project-setup.md](project-setup.md) |
+| 1. Foundation | Project setup, tests, and GitHub Pages | In progress | [project-setup.md](project-setup.md) |
 | 1. Foundation | SQL engine and result check | Draft | [sql-engine-and-check.md](sql-engine-and-check.md) |
 | 1. Foundation | Content pipeline | Draft | [content-pipeline.md](content-pipeline.md) |
 | 2. First lessons | `student` table | In progress | [student-table.md](student-table.md) |
