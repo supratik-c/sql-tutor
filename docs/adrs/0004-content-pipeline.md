@@ -1,6 +1,6 @@
 # 0004: Content pipeline and sample databases
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-24: `COPY` replaces the conversion to `INSERT`.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-24: `COPY` replaces the conversion to `INSERT`. Changed on 2026-12-29: removed the hidden data.
 
 ## Context
 
@@ -18,7 +18,6 @@ content/
     data/                rows that the learner sees
       student.csv        one file for each table
       course.csv
-    data-hidden/         rows for the second check, with the same file names
   lessons/
 ```
 
@@ -33,7 +32,7 @@ Rules for a sample database:
 The pipeline has these steps:
 
 1. Validate each file against a schema. Reject unknown files, so that a name such as `set-up.sql` causes an error.
-2. For each lesson, load the data and run `setup.sql` in PGlite. Do this for the visible data and for the hidden data.
+2. For each lesson, load the data and run `setup.sql` in PGlite.
 3. Run the solutions of each lesson in order. Verify that each solution passes, and that each wrong answer fails.
 4. Build the site.
 5. Publish the site.

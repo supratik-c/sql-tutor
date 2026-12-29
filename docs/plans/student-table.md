@@ -1,7 +1,7 @@
 # Student table
 
-**Status:** Draft (2026-12-24)
-**Needs:** [content-pipeline.md](content-pipeline.md), to load and test the data
+**Status:** In progress (2026-12-29). The owner approved the plan on 2026-12-29.
+**Needs:** [content-pipeline.md](content-pipeline.md), only for the first item in "Done when". The owner decided to create the content before the pipeline exists.
 **Decisions:** [ADR 0004](../adrs/0004-content-pipeline.md)
 
 ## Goal
@@ -10,7 +10,7 @@ The `student` table is the first table that a learner sees. It must be easy to u
 
 ## Scope
 
-**Included:** the table in `databases/university/schema.sql`, `data/student.csv`, and `data-hidden/student.csv`.
+**Included:** the table in `databases/university/schema.sql` and `data/student.csv`.
 
 **Not included:** the [`course`](course-table.md) and [`enrolment`](enrolment-table.md) tables.
 
@@ -26,7 +26,7 @@ The `student` table is the first table that a learner sees. It must be easy to u
 | `year` | `int`, from 1 to 4 | Year of study | 1 |
 
 - All columns are `NOT NULL`. The lessons on `NULL` use `enrolment.grade`.
-- The visible data has 40 rows. The hidden data has 25 rows, with different names and different totals for each city and year.
+- The table has about 40 rows. The number can change, and no validation depends on it.
 - The rows are in `id` order, because the lesson on `LIMIT` needs a stable order.
 - All the names are fictional.
 
@@ -36,11 +36,11 @@ A few values in `age` do not agree with `date_of_birth`. A later lesson asks the
 
 - **Reference date:** `2026-09-01`, the start of the academic year. The owner accepted this date. The lesson text gives this date, and the solution uses it: `age(DATE '2026-09-01', date_of_birth)`.
 - **Reason:** with the current date, almost all the ages become wrong after one year, and the expected answer changes each day.
-- The visible data has 4 wrong ages. The hidden data has 3, for other students.
+- The data has a few wrong ages, with at least one of each type in the table below. The number can change.
 - The first 10 rows have correct ages, because the first lessons show them.
 - A comment in `schema.sql` contains the reference date, and explains that the wrong values are intentional.
 
-Both data sets contain these wrong ages:
+The data contains these wrong ages:
 
 | Wrong age | Example |
 | --- | --- |
@@ -50,7 +50,7 @@ Both data sets contain these wrong ages:
 
 ### Cases for later lessons
 
-Both data sets must contain these cases:
+The data must contain these cases:
 
 | Case | Later lesson |
 | --- | --- |
@@ -63,26 +63,32 @@ Both data sets must contain these cases:
 | A correct age with a birthday after the reference date | Subtraction of only the years gives a wrong answer |
 | A birthday on the reference date, and one on 29 February | Exact calculation of an age |
 
+### Files
+
+- [schema.sql](../../content/databases/university/schema.sql)
+- [data/student.csv](../../content/databases/university/data/student.csv)
+
 ## Edge cases
 
 | Case | Expected behaviour |
 | --- | --- |
 | A name with a comma or an apostrophe | The CSV file has quotes where necessary, and the name loads correctly. |
 | A year of 9, text in the `age` column, or a date such as `14/03/2007` | The pipeline stops, and names the file and the line. |
+| A CSV file with a byte order mark, which some spreadsheet programs add | The pipeline stops, because the first column name does not match. Save the file as UTF-8 without this mark. |
+| `SELECT city year FROM student`, without the comma | PostgreSQL reports a syntax error, because `year` is a keyword. With `SELECT name city`, it returns one column with the name `city`. |
 
 ## Steps
 
-1. Add the table to `schema.sql`.
-2. Create the visible data, then the hidden data.
-3. Verify the cases above with SQL queries. Do not add a permanent test, because the data can change.
+1. Create `schema.sql` and `data/student.csv`.
+2. Verify the cases above with SQL queries. Do not add a permanent test, because the data can change.
 
 ## Done when
 
-- [ ] Both data sets load without an error (pipeline).
-- [ ] Both data sets contain each case above (manual step, with SQL queries).
-- [ ] The visible data has exactly 4 wrong ages, and the hidden data has 3 (manual step, with an SQL query).
-- [ ] The first 10 rows have no wrong age, in both data sets (manual step, with an SQL query).
-- [ ] The owner read the visible names and found no real or unsuitable name (manual step).
+- [ ] The data loads without an error (pipeline).
+- [x] The data contains each case above (manual step, with SQL queries).
+- [x] The data has at least one wrong age of each type (manual step, with an SQL query).
+- [x] The first 10 rows have no wrong age (manual step, with an SQL query).
+- [x] The owner read the names and found no real or unsuitable name (manual step).
 
 ## Documents to update
 

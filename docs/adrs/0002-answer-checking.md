@@ -1,6 +1,6 @@
 # 0002: Answer checks
 
-**Status:** Accepted (2026-12-24)
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: the check uses only one data set.
 
 ## Context
 
@@ -22,16 +22,17 @@ Rules for the result check:
 
 - Ignore the row order, unless the question asks for an order.
 - Compare columns by position. Ignore the column names, unless the question asks for an alias.
-- Run the answer on a second, hidden data set. This finds answers that are correct only by chance.
 
 ## Alternatives
 
 - **Compare SQL text:** rejects correct answers.
 - **Custom test code for each question:** flexible, but slower to write and harder to review. Add it only if the checks above are not sufficient.
 - **An AI model as judge:** needs a server or an API key, and its results can vary.
+- **A second, hidden data set:** finds answers that are correct only by chance. The owner decided against it, because each table then needs two sets of rows, and this adds too much work and complexity.
 
 ## Consequences
 
 - An automated test can run every reference solution in Node.js, because PGlite also runs there.
 - The checker must build the [start state of the question](0007-lesson-format.md) before each check. A rollback is not safe, because the learner can run `COMMIT`. A rebuild with 50 students took about 5 ms in Node.js.
+- An answer that is correct only by chance passes. For example, `WHERE id = 37` passes if the task asks for the students from one city, and only student 37 lives there. The owner accepts this risk.
 - The solutions are visible in the source of the page. This is acceptable for a learning tool.

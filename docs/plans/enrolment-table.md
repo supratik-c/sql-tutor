@@ -12,7 +12,7 @@ The `enrolment` table connects students with courses. It makes lessons on joins,
 
 ## Scope
 
-**Included:** the table, and its visible and hidden data.
+**Included:** the table, and its data.
 
 **Not included:** the lessons that use the table. Each group of lessons gets its own plan.
 
@@ -26,9 +26,9 @@ The `enrolment` table connects students with courses. It makes lessons on joins,
 | `grade` | `int` from 0 to 100, can be `NULL` | The final grade. `NULL` means that there is no grade yet. |
 
 - The primary key is `(student_id, course_id)`. A student can take each course one time.
-- The visible data has about 120 rows.
+- The table has about 120 rows.
 
-The data must contain these cases, in both data sets. Later lessons need them:
+The data must contain these cases. Later lessons need them:
 
 | Case | Later lesson |
 | --- | --- |
@@ -54,13 +54,13 @@ We tested the table definition in PGlite.
 ## Steps
 
 1. Add the table to `schema.sql`, after `student` and `course`.
-2. Create the CSV files for both data sets.
+2. Create the CSV file.
 3. Run the pipeline for all the lessons.
 
 ## Done when
 
-- [ ] The pipeline loads both data sets without an error (pipeline).
-- [ ] Both data sets contain each case in the list above (manual step, with SQL queries).
+- [ ] The pipeline loads the data without an error (pipeline).
+- [ ] The data contains each case in the list above (manual step, with SQL queries).
 - [ ] All the existing lessons still pass (pipeline).
 
 ## Documents to update

@@ -72,6 +72,6 @@ When code exists, add a link from each part to its main folder.
 1. Read one table: `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, and `NULL`.
 2. Summarise: aggregate functions, `GROUP BY`, and `HAVING`.
 3. Combine tables: inner joins, outer joins, and subqueries.
-4. Analyse: dates, `CASE`, common table expressions, window functions, and statistics functions.
+4. Analyse: dates, `CASE`, common table expressions, window functions, and statistics functions. The lesson on dates uses the wrong ages in the `student` table.
 5. Change data: `INSERT`, `UPDATE`, `DELETE`, and transactions.
 6. Design tables: `CREATE`, `ALTER`, keys, and constraints.

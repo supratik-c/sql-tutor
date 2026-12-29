@@ -10,7 +10,7 @@ The `course` table is a small second table. A learner can read all its rows quic
 
 ## Scope
 
-**Included:** the table in `databases/university/schema.sql`, `data/course.csv`, and `data-hidden/course.csv`.
+**Included:** the table in `databases/university/schema.sql` and `data/course.csv`.
 
 **Not included:** teachers, rooms, and a separate `department` table.
 
@@ -23,7 +23,7 @@ The `course` table is a small second table. A learner can read all its rows quic
 | `department` | `text` | Department that teaches the course |
 | `credits` | `int`: 10, 20, or 30 | Size of the course |
 
-All columns are `NOT NULL`. The rows are in `id` order. These are the visible rows:
+All columns are `NOT NULL`. The rows are in `id` order. These are the rows:
 
 | `id` | `title` | `department` | `credits` |
 | --- | --- | --- | --- |
@@ -44,13 +44,11 @@ All columns are `NOT NULL`. The rows are in `id` order. These are the visible ro
 | 15 | Introduction to Physics | Physics | 20 |
 | 16 | Introduction to Chemistry | Chemistry | 20 |
 
-Later lessons on groups and text search need these cases, so both data sets must contain them:
+Later lessons on groups and text search need these cases, so the data must contain them:
 
 - Departments of different sizes
 - At least one department with only one course
 - Titles that share a word
-
-The hidden data has 12 courses with different titles, and also includes science courses.
 
 ## Edge cases
 
@@ -62,13 +60,13 @@ The hidden data has 12 courses with different titles, and also includes science 
 ## Steps
 
 1. Add the table to `schema.sql`.
-2. Create the visible data, then the hidden data.
+2. Create the data.
 3. Verify the cases above with SQL queries. Do not add a permanent test, because the data can change.
 
 ## Done when
 
-- [ ] Both data sets load without an error (pipeline).
-- [ ] Both data sets contain each case in the list above (manual step, with SQL queries).
+- [ ] The data loads without an error (pipeline).
+- [ ] The data contains each case in the list above (manual step, with SQL queries).
 
 ## Documents to update
 

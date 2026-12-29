@@ -34,12 +34,11 @@ The validation reports these errors:
 | Files | Errors |
 | --- | --- |
 | All | Unknown file or folder |
-| Database | A table without a CSV file, a CSV file without a table, or different files in `data/` and `data-hidden/` |
+| Database | A table without a CSV file, or a CSV file without a table |
 | Lesson | Missing `lesson.md`, no questions, or two lessons or questions with the same number |
 | Question | Unknown field, missing field, `id` that exists two times, or unknown table in `tables` |
 | Question | An `order_by` column that is not in the result |
-| Question | A solution that fails, or a wrong answer that passes, with the visible data |
-| Question | A solution that fails with the hidden data |
+| Question | A solution that fails, or a wrong answer that passes |
 
 Each message contains the file path, the problem, and the PostgreSQL error, if there is one.
 
@@ -47,7 +46,6 @@ Each message contains the file path, the problem, and the PostgreSQL error, if t
 
 | Case | Expected behaviour |
 | --- | --- |
-| A wrong answer passes with the visible data, but fails with the hidden data | This is a valid test. The question passes. |
 | The solution returns no rows | The pipeline reports an error, because almost any wrong filter could then pass. |
 | Windows line ends in a CSV file | The file loads correctly. |
 | A date such as `04/03/2007` in a CSV file | The pipeline reports an error. PostgreSQL normally accepts this date and reads the month first. The setting `datestyle = 'ISO, YMD'` before each load prevents this. |

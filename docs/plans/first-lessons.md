@@ -74,7 +74,7 @@ We tested the solutions and wrong answers in PGlite with generated data. This wa
 
 ## Done when
 
-- [ ] Each solution passes and each wrong answer fails, with both data sets (pipeline).
+- [ ] Each solution passes and each wrong answer fails (pipeline).
 - [ ] A person can do both lessons in Chrome and in Edge (manual step).
 - [ ] The first learner does both lessons without help from the owner, and reports each unclear text (manual step).
 

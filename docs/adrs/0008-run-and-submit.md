@@ -1,6 +1,6 @@
 # 0008: Run, Submit, and Reset buttons
 
-**Status:** Accepted (2026-12-24)
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: removed the hidden data.
 
 ## Context
 
@@ -36,7 +36,7 @@ The question file selects the check:
 
 - **One button:** simpler, but each experiment is then an answer.
 - **Run always starts from a clean database:** Run and Submit always agree, but this is not how a real database behaves.
-- **Submit checks the tables that Run changed:** a repeated Run can then make a correct answer wrong. For example, `UPDATE ... SET grade = grade + 5` adds 10 after two runs. The hidden data check also needs a clean database.
+- **Submit checks the tables that Run changed:** a repeated Run can then make a correct answer wrong. For example, `UPDATE ... SET grade = grade + 5` adds 10 after two runs.
 
 ## Consequences
 

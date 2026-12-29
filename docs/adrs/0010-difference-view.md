@@ -1,6 +1,6 @@
 # 0010: Difference view
 
-**Status:** Accepted (2026-12-24)
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: removed the comparison with hidden data.
 
 ## Context
 
@@ -17,7 +17,6 @@ After a wrong Submit, the site compares the result with the result of the refere
 | Wrong number of columns | The actual number and the expected number |
 | Wrong column | The position and name of the column, and the expected name |
 | Wrong order | The rows are correct, but the order is not, or is reversed |
-| Correct only for the visible data | The query works for these rows, but not for other data |
 
 The site describes what is different. It does not know why the learner made the error.
 
@@ -29,7 +28,6 @@ It makes these comparisons in order, and shows only the first problem:
 4. Does each column contain the expected values?
 5. Are rows missing, extra, or repeated?
 6. If the question asks for an order, is the order correct or reversed?
-7. Does the answer also pass with the hidden data?
 
 For questions that change data, the site compares the rows of each table in the same way.
 
@@ -40,5 +38,5 @@ For questions that change data, the site compares the rows of each table in the 
 
 ## Consequences
 
-- The view shows some expected rows. A learner can copy these values into a query, but the hidden data check usually detects this.
+- The view shows some expected rows. A learner can copy these values into a query, and the answer then passes. [ADR 0002](0002-answer-checking.md) accepts this risk.
 - Long results need a limit on the number of rows in the view.
