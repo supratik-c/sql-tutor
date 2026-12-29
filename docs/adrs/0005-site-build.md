@@ -1,6 +1,6 @@
 # 0005: Site build
 
-**Status:** Accepted (2026-12-24)
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: added the limit for the TypeScript version.
 
 ## Context
 
@@ -33,3 +33,4 @@ Put the lesson address after a `#`, for example `/#/lessons/select`.
 - A reload, or a link that opens a new tab, starts the engine again.
 - The page shows nothing until its JavaScript loads. The engine start is a much longer delay, so this matters less.
 - If search engine results become important, we must review this decision.
+- TypeScript stays at version 6, because `typescript-eslint` still needs it. Update to version 7 when `typescript-eslint` [works with version 7 alone](https://github.com/typescript-eslint/typescript-eslint/issues/13496). Do not use the `ignoreDeprecations` option, because version 7 removed the options that it permits.

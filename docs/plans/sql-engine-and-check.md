@@ -1,7 +1,7 @@
 # SQL engine and result check
 
 **Status:** Draft (2026-12-24)
-**Needs:** [project-setup.md](project-setup.md)
+**Needs:** Project setup ([complete](README.md#tracker))
 **Decisions:** [ADR 0001](../adrs/0001-sql-engine.md), [ADR 0002](../adrs/0002-answer-checking.md), [ADR 0008](../adrs/0008-run-and-submit.md), [ADR 0010](../adrs/0010-difference-view.md)
 
 ## Goal
