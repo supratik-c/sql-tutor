@@ -2,7 +2,7 @@
 
 **Status:** Draft (2026-12-24)
 **Needs:** Nothing
-**Decisions:** [ADR 0005](../adrs/0005-site-build.md), [ADR 0006](../adrs/0006-ui-library.md), [ADR 0011](../adrs/0011-hosting.md)
+**Decisions:** [ADR 0005](../adrs/0005-site-build.md), [ADR 0006](../adrs/0006-ui-library.md), [ADR 0011](../adrs/0011-hosting.md), [ADR 0012](../adrs/0012-folder-structure.md)
 
 ## Goal
 
@@ -16,20 +16,13 @@ Each merge to the `main` branch is tested and published automatically. All later
 
 ## Details
 
-Folders:
+[ADR 0012](../adrs/0012-folder-structure.md) defines the folders, the permitted imports, the pages, and the location of the styles. This plan creates only the folders that it needs: `src/ui/` and `tests/`. ESLint enforces the imports with its `no-restricted-imports` rule.
 
-```text
-content/        lessons and databases
-src/engine/     database and Web Worker
-src/checker/    comparison of results
-src/progress/   saved progress
-src/ui/         React screens
-pipeline/       validation of the real content
-tests/unit/     fast tests in Node.js
-tests/e2e/      tests that need a real browser
-```
+This plan creates the first screens:
 
-The file `src/config.ts` contains the settings that we expect to change, such as the limits in [sql-engine-and-check.md](sql-engine-and-check.md). Do not write these values in other files.
+- A home page with the present text of `index.html`
+- A "not found" page with a link to the home page
+- `tokens.css` and `base.css`, with only the minimum values, because the design is not in the scope
 
 The [test rules](../../AGENTS.md#test-rules) define what to test. Vitest reads only `tests/unit/`, and Playwright reads only `tests/e2e/`. Start with one file for each module, such as `checker.test.ts`.
 
@@ -37,8 +30,6 @@ This plan adds one test of each type:
 
 - **Unit test:** the function that reads the `#` address reports an unknown address.
 - **Browser test:** the built page loads without an error. The test does not verify the text.
-
-Only `src/ui/` can import React. A lint rule enforces this.
 
 | Tool | Use |
 | --- | --- |
@@ -76,11 +67,14 @@ Known settings for Vite, from our tests with PGlite:
 | Case | Expected behaviour |
 | --- | --- |
 | A test fails on `main` | The workflow does not publish. The earlier version stays online. |
-| Someone opens the site with an unknown `#` address | The page shows a "not found" message with a link to the start. |
+| Someone opens the site with an unknown `#` address | The site shows the "not found" page with a link to the home page. |
+| Someone opens an unknown path without a `#`, such as `/abc` | GitHub Pages shows its own 404 page. |
 
 ## Steps
 
-1. Create the project files and the empty page. The npm files and the packages exist since 2026-12-28. The page, the Vite configuration, `npm run build`, and `npm run preview` also exist. The other tool configuration and commands do not exist yet.
+1. Create the project files and the empty page. The npm files and the packages exist since 2026-12-28. The page, the Vite configuration, `npm run build`, and `npm run preview` also exist. The other tool configuration and commands do not exist yet. These tasks remain:
+   - Create `src/ui/main.tsx`, `App.tsx`, `routes.ts`, the two pages, and the shared styles.
+   - Move the text of `index.html` to the home page.
 2. Add the lint rules and the two tests from "Details".
 3. Add the workflow.
 4. The owner selects "GitHub Actions" as the source in the GitHub Pages settings.
@@ -89,7 +83,8 @@ Known settings for Vite, from our tests with PGlite:
 
 - [ ] A merge to `main` publishes the page (open the public address).
 - [ ] A failed test prevents publication (test this on a branch and with the workflow conditions).
-- [ ] An import of React in `src/engine/` causes a lint error (lint).
+- [ ] An import of React or of `src/ui/` in `src/engine/` causes a lint error (lint).
+- [ ] An unknown `#` address shows the "not found" page (manual step).
 - [ ] The README explains how to install, run, and test the project (follow the steps in a new copy).
 
 ## Documents to update

@@ -33,3 +33,4 @@ An accepted decision is not permanent. If later work finds a genuine reason to c
 | [0009: Table panel](0009-table-panel.md) | Accepted |
 | [0010: Difference view](0010-difference-view.md) | Accepted |
 | [0011: Hosting](0011-hosting.md) | Accepted |
+| [0012: Folder structure and styles](0012-folder-structure.md) | Accepted |

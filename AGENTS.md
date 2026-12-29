@@ -10,6 +10,7 @@ Start with [docs/product-index.md](docs/product-index.md). It contains the visio
 | Ideas that are not yet accepted | [docs/ideas/](docs/ideas/README.md) |
 | Agreed features, their status, and their details | [docs/plans/](docs/plans/README.md) |
 | Decisions and their reasons | [docs/adrs/](docs/adrs/README.md) |
+| Folder structure, permitted imports, and style rules | [ADR 0012](docs/adrs/0012-folder-structure.md) |
 | Rules for agents | This file |
 | Implementation details | The code |
 

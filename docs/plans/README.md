@@ -48,7 +48,8 @@ The order of the stages is a proposal. "No plan" means that somebody must write 
 | 2. First lessons | Lesson page: editor, Run, Submit, Reset, hints | No plan | |
 | 2. First lessons | Difference view | No plan | |
 | 2. First lessons | Table panel, first design stage | No plan | |
-| 2. First lessons | Progress store and progress view | No plan | |
+| 2. First lessons | Progress store | No plan | |
+| 2. First lessons | Home page: welcome text, lesson list, completion status, export and import | No plan | |
 | 3. More lessons | `enrolment` table (postponed) | Draft | [enrolment-table.md](enrolment-table.md) |
 | 3. More lessons | Next lessons in the [curriculum](../product-index.md) | No plan | |
 | 4. Production | Cloudflare and the domain | No plan | |
@@ -60,10 +61,11 @@ These notes help the author of each plan. A proposal is not a decision, so ask t
 
 | Feature | Decisions | Proposals and questions |
 | --- | --- | --- |
-| Lesson page | [ADR 0006](../adrs/0006-ui-library.md), [ADR 0007](../adrs/0007-lesson-format.md), [ADR 0008](../adrs/0008-run-and-submit.md) | **Proposal:** use CodeMirror as the editor. It added about 141 KB in our test. The first lessons need this page before a learner can use them. |
+| Lesson page | [ADR 0006](../adrs/0006-ui-library.md), [ADR 0007](../adrs/0007-lesson-format.md), [ADR 0008](../adrs/0008-run-and-submit.md), [ADR 0012](../adrs/0012-folder-structure.md) | **Proposal:** use CodeMirror as the editor. It added about 141 KB in our test. The first lessons need this page before a learner can use them. **Proposal:** design the states "engine loads", "engine does not start", "storage is not available", and "lesson complete". |
 | Difference view | [ADR 0010](../adrs/0010-difference-view.md) | **Question:** how many rows does the view show? A test version of the messages gave the correct message in all our test cases. |
 | Table panel | [ADR 0009](../adrs/0009-table-panel.md) | The first version is design stage 1. The engine needs a new operation that returns the table structure. |
-| Progress | [ADR 0003](../adrs/0003-progress-storage.md), [ADR 0011](../adrs/0011-hosting.md) | **Question:** what happens to later completed questions if we add a new question before them? |
+| Progress store | [ADR 0003](../adrs/0003-progress-storage.md), [ADR 0011](../adrs/0011-hosting.md) | **Question:** what happens to later completed questions if we add a new question before them? |
+| Home page | [ADR 0003](../adrs/0003-progress-storage.md), [ADR 0012](../adrs/0012-folder-structure.md#pages) | **Question:** where does the title of a lesson come from? [ADR 0007](../adrs/0007-lesson-format.md) does not define it. **Proposal:** use the first heading in `lesson.md`. **Proposal:** add a control that deletes the saved progress. |
 | Next lessons | [ADR 0007](../adrs/0007-lesson-format.md) | The owner did not confirm the [curriculum](../product-index.md#proposed-curriculum). |
-| Cloudflare | [ADR 0011](../adrs/0011-hosting.md) | The owner must register the domain. |
+| Cloudflare | [ADR 0011](../adrs/0011-hosting.md) | The owner must register the domain. **Question:** does the site need a `404.html`? Without this file, [Cloudflare Pages returns `index.html`](https://developers.cloudflare.com/pages/configuration/serving-pages/) for an unknown path. **Question:** does the public site need a page for privacy, licences, and contact? |
 | Data changes | [ADR 0002](../adrs/0002-answer-checking.md), [ADR 0008](../adrs/0008-run-and-submit.md) | **Idea, not accepted:** [tests in the question file](../ideas/question-file-tests.md). |
