@@ -1,0 +1,6 @@
+@layer base {
+  body {
+    margin: var(--space-page);
+    font-family: var(--font-body);
+  }
+}

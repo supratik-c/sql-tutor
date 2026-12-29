@@ -6,7 +6,11 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "dev": "vite",
+    "lint": "eslint",
+    "test": "vitest run",
+    "build": "tsc && vite build",
+    "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "devEngines": {
