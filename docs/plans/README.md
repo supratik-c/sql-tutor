@@ -42,7 +42,7 @@ The order of the stages is a proposal. "No plan" means that somebody must write 
 | 1. Foundation | Project setup, tests, and GitHub Pages | Done | [src/ui/](../../src/ui/), [tests/](../../tests/), [workflow](../../.github/workflows/publish-pages.yml) |
 | 1. Foundation | Load of a sample database, and its check in the build | Done | [load-database.ts](../../src/engine/load-database.ts), [pipeline/](../../pipeline/) |
 | 1. Foundation | Load and Run for the engine | Done | [load-database.ts](../../src/engine/load-database.ts), [run-query.ts](../../src/engine/run-query.ts) |
-| 1. Foundation | Engine in a Web Worker, with a temporary query box | Draft | [engine-worker.md](engine-worker.md) |
+| 1. Foundation | Engine in a Web Worker, with a temporary query box | In progress | [engine-worker.md](engine-worker.md) |
 | 1. Foundation | Result check | Draft | [result-check.md](result-check.md) |
 | 1. Foundation | Pages of rows, and Reset | Draft | [pages-and-reset.md](pages-and-reset.md) |
 | 1. Foundation | Content pipeline | Draft | [content-pipeline.md](content-pipeline.md) |
