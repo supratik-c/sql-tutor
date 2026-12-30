@@ -7,7 +7,7 @@ It links to decisions, plans, and code. It does not repeat them.
 - [plans/](plans/README.md): agreed features that are not yet complete, and the feature tracker
 - [ideas/](ideas/README.md): ideas that are not yet accepted
 
-**Status:** planning. The repository contains no product code.
+**Status:** in development. The [tracker](plans/README.md#tracker) shows the completed features.
 
 ## Vision
 
@@ -55,10 +55,10 @@ Lesson content (built files) ──> Lesson UI ──> Progress store (localStor
 
 | Part | Responsibility | Decision |
 | --- | --- | --- |
-| SQL engine | Runs the SQL of the learner in the browser | [ADR 0001](adrs/0001-sql-engine.md) |
+| [SQL engine](../src/engine/) | Runs the SQL of the learner in the browser | [ADR 0001](adrs/0001-sql-engine.md) |
 | Checker | Decides if an answer is correct, and explains the difference | [ADR 0002](adrs/0002-answer-checking.md) |
 | Progress store | Keeps the progress of the learner | [ADR 0003](adrs/0003-progress-storage.md) |
-| Content pipeline | Validates, tests, and compiles the content files | [ADR 0004](adrs/0004-content-pipeline.md) |
+| [Content pipeline](../pipeline/) | Validates, tests, and compiles the content files | [ADR 0004](adrs/0004-content-pipeline.md) |
 | Lesson content | Defines the lessons, questions, and hints | [ADR 0007](adrs/0007-lesson-format.md) |
 | [Site build](../vite.config.ts) | Creates the static site | [ADR 0005](adrs/0005-site-build.md) |
 | [Lesson UI](../src/ui/) | Shows lessons, editor, results, and progress | [ADR 0006](adrs/0006-ui-library.md) (library), [ADR 0008](adrs/0008-run-and-submit.md) (buttons), [ADR 0009](adrs/0009-table-panel.md) (table panel), [ADR 0010](adrs/0010-difference-view.md) (difference view), [ADR 0012](adrs/0012-folder-structure.md) (pages and styles) |

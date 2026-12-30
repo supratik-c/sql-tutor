@@ -1,7 +1,7 @@
 # Content pipeline
 
-**Status:** Draft (2026-12-24)
-**Needs:** [sql-engine-and-check.md](sql-engine-and-check.md), because the pipeline uses the same check
+**Status:** Draft (2026-12-24). Changed on 2026-12-30: a separate part now loads the sample databases.
+**Needs:** [result-check.md](result-check.md), because the pipeline uses the same check
 **Decisions:** [ADR 0004](../adrs/0004-content-pipeline.md), [ADR 0007](../adrs/0007-lesson-format.md)
 
 ## Goal
@@ -10,18 +10,15 @@ The owner can add or change a lesson with only content files. An error in the co
 
 ## Scope
 
-**Included:** the validation, the content tests, and the content data for the site.
+**Included:** the validation of the lessons, the content tests, and the content data for the site.
 
-**Not included:** the real tables and lessons, which have their own plans. This plan uses small test content.
+**Not included:** the check of the sample databases, which is [complete](../../pipeline/check-databases.ts), and the real tables and lessons, which have their own plans. This plan uses small test content.
 
 ## Details
 
-- `npm run content` validates and tests all the content. The GitHub Actions workflow runs it before the build.
+- `npm run content` checks the sample databases now. This plan adds the lessons. `npm run build` already runs this command.
 - A Vite plugin gives the same validated content to the site. In development, a changed content file updates the page.
 - The `yaml` package reads the questions. The `zod` package validates them and supplies the TypeScript types.
-- PostgreSQL loads the CSV files, as [ADR 0004](../adrs/0004-content-pipeline.md) describes. No CSV package is necessary.
-- The load order of the tables is their creation order in the database. The pipeline reads this order from PostgreSQL, so nobody must list it.
-- [sql-engine-and-check.md](sql-engine-and-check.md) contains the results of our tests with `COPY` and the load order.
 
 The content folder is an input of the pipeline and of the Vite plugin. The [test rules](../../AGENTS.md#test-rules) do not permit tests that read `content/`, so the tests use `tests/fixtures/content/`:
 
@@ -33,8 +30,7 @@ The validation reports these errors:
 
 | Files | Errors |
 | --- | --- |
-| All | Unknown file or folder |
-| Database | A table without a CSV file, or a CSV file without a table |
+| All, except `databases/` | Unknown file or folder |
 | Lesson | Missing `lesson.md`, no questions, or two lessons or questions with the same number |
 | Question | Unknown field, missing field, `id` that exists two times, or unknown table in `tables` |
 | Question | An `order_by` column that is not in the result |
@@ -47,16 +43,13 @@ Each message contains the file path, the problem, and the PostgreSQL error, if t
 | Case | Expected behaviour |
 | --- | --- |
 | The solution returns no rows | The pipeline reports an error, because almost any wrong filter could then pass. |
-| Windows line ends in a CSV file | The file loads correctly. |
-| A date such as `04/03/2007` in a CSV file | The pipeline reports an error. PostgreSQL normally accepts this date and reads the month first. The setting `datestyle = 'ISO, YMD'` before each load prevents this. |
-| Several errors at the same time | The pipeline reports all of them, not only the first one. |
+| Several errors at the same time | The pipeline reports all of them, not only the first one. In a sample database, only the first load error appears, because it can cause others. |
 
 ## Steps
 
 1. Read and validate the files.
-2. Load the databases and run the lessons.
+2. Run the lessons.
 3. Add the Vite plugin.
-4. Add the command to the workflow.
 
 ## Done when
 

@@ -9,7 +9,8 @@
     "dev": "vite",
     "lint": "eslint",
     "test": "vitest run",
-    "build": "tsc && vite build",
+    "content": "node pipeline/main.ts",
+    "build": "tsc && npm run content && vite build",
     "test:e2e": "playwright test",
     "preview": "vite preview"
   },

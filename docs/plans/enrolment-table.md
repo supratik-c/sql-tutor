@@ -1,7 +1,7 @@
 # Enrolment table
 
 **Status:** Draft (2026-12-24)
-**Needs:** [student-table.md](student-table.md) and [course-table.md](course-table.md), because this table refers to them
+**Needs:** The `student` table ([complete](README.md#tracker)) and [course-table.md](course-table.md), because this table refers to them
 **Decisions:** [ADR 0004](../adrs/0004-content-pipeline.md)
 
 The owner postponed this plan on 2026-12-24. Do not build it until the owner answers the open questions.
