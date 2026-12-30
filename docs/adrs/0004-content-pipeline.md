@@ -45,7 +45,7 @@ The pipeline has these steps:
 
 - **One folder for each table:** keeps the files of one table together. However, the table relationships are then in many files, and the load order is not visible.
 - **Conversion of the CSV files to `INSERT` statements:** needs our own code. `COPY` needs none, and its errors name the line and the column. The speed is similar.
-- **A database file from the build:** an almost empty PGlite export was about 4.5 MB. `COPY` loaded 200 rows in about 8 ms. In a worker in headless Chromium, PGlite started in about 0.5 seconds with the file, and in about 1.8 seconds without it. The owner decided on 2026-12-30 that this gain does not justify the extra download and pipeline step. If the start is too slow for the first learner, review this decision.
+- **A database file from the build:** an almost empty PGlite export was about 4.5 MB. `COPY` loaded 200 rows in about 8 ms. In a worker in headless Chromium, PGlite started in about 0.5 seconds with the file, and in about 1.8 seconds without it. The gain is the creation of an empty database, not the load of our rows. The file also grows faster than the CSV files: with 100,000 rows, it was 8.9 MB, and the compressed CSV text was 0.8 MB. The owner decided on 2026-12-30 that this gain does not justify the extra download and pipeline step. If the start is too slow for the first learner, review this decision.
 
 ## Consequences
 

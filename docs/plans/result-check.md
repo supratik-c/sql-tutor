@@ -1,7 +1,7 @@
 # Result check
 
 **Status:** Draft (2026-12-30)
-**Needs:** Load and Run ([complete](README.md#tracker)), and [engine-worker.md](engine-worker.md)
+**Needs:** Load and Run, and the Web Worker ([both complete](README.md#tracker))
 **Decisions:** [ADR 0002](../adrs/0002-answer-checking.md), [ADR 0007](../adrs/0007-lesson-format.md), [ADR 0008](../adrs/0008-run-and-submit.md), [ADR 0010](../adrs/0010-difference-view.md)
 
 ## Goal

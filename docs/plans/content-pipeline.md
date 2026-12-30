@@ -17,7 +17,12 @@ The owner can add or change a lesson with only content files. An error in the co
 ## Details
 
 - `npm run content` checks the sample databases now. This plan adds the lessons. `npm run build` already runs this command.
-- A Vite plugin gives the same validated content to the site. In development, a changed content file updates the page.
+- The owner decided on 2026-12-30 to do as much work as possible in the build. A Vite plugin therefore supplies all the content to the site: the lessons and the sample databases.
+- The plugin converts the YAML to objects and the Markdown to HTML. The site contains no package for YAML or Markdown.
+- The plugin and `npm run content` use the same code to read and validate the files. Only `npm run content` runs the SQL, because this is slow. In development, a changed content file updates the page.
+- The plugin receives the content folder as an input, so that a test build can use a different folder.
+- The plugin does not put `wrong_answers` in the site, because only the pipeline uses them.
+- The plugin replaces the imports in [sample-databases.ts](../../src/ui/sample-databases.ts). The input of the engine does not change.
 - The `yaml` package reads the questions. The `zod` package validates them and supplies the TypeScript types.
 
 The content folder is an input of the pipeline and of the Vite plugin. The [test rules](../../AGENTS.md#test-rules) do not permit tests that read `content/`, so the tests use `tests/fixtures/content/`:
@@ -49,7 +54,7 @@ Each message contains the file path, the problem, and the PostgreSQL error, if t
 
 1. Read and validate the files.
 2. Run the lessons.
-3. Add the Vite plugin.
+3. Add the Vite plugin for the lessons and the sample databases, and remove the imports from `sample-databases.ts`.
 
 ## Done when
 

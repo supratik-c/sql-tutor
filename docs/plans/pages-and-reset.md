@@ -1,7 +1,7 @@
 # Pages of rows, and Reset
 
 **Status:** Draft (2026-12-30)
-**Needs:** Load and Run ([complete](README.md#tracker)), and [engine-worker.md](engine-worker.md)
+**Needs:** Load and Run, and the Web Worker ([both complete](README.md#tracker))
 **Decisions:** [ADR 0001](../adrs/0001-sql-engine.md), [ADR 0008](../adrs/0008-run-and-submit.md)
 
 ## Goal
