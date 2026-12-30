@@ -53,7 +53,7 @@ The owner decided on 2026-12-30 that the home page gets a temporary query box. T
 - The table shows a maximum of 100 rows, and the box shows the total number of rows. Without this limit, a large result can block the page.
 - The box shows the start time of the engine, for the measurement in "Done when".
 - The site starts one engine and keeps it when the learner leaves the home page. React runs effects two times in development, and this must not start a second engine.
-- The box gets the schema and the CSV data from `src/ui/university-database.ts`. This file reads the real content with `?raw` imports. It is not temporary, because the lesson page can use it too. The plan for the [content pipeline](content-pipeline.md) can decide to replace the imports with its Vite plugin.
+- The box gets the schema and the CSV data from `src/ui/sample-databases.ts`. This file finds a sample database by its folder name, and reads the real content with `?raw` imports. It is not temporary, because the lesson page can use it too. The plan for the [content pipeline](content-pipeline.md) can decide to replace the imports with its Vite plugin.
 - A comment in the file says that the box is temporary, and refers to the [notes for the lesson page](README.md#notes-for-features-without-a-plan).
 
 ### Start with a preloaded database
@@ -96,17 +96,16 @@ We used PGlite 0.6.4 in a worker, in a Vite build, in headless Chromium on a dev
 
 ## Done when
 
-- [ ] The query box becomes ready, and a query on `pg_tables` for the schema `public` shows a row (Playwright). This test does not depend on the tables of the lessons.
-- [ ] If the `.wasm` files do not download, the page shows an error (Playwright).
-- [ ] An endless query stops, and then the query on `pg_tables` shows a row again (Playwright). Use `page.clock` to move the time forward, so that the test does not wait and does not depend on the value of the limit.
+- [x] The query box becomes ready, and a query on `pg_tables` for the schema `public` shows a row (Playwright). This test does not depend on the tables of the lessons.
+- [x] If the `.wasm` files do not download, the page shows an error (Playwright).
+- [x] An endless query stops, and then the query on `pg_tables` shows a row again (Playwright). Use `page.clock` to move the time forward, so that the test does not wait and does not depend on the value of the limit.
 - [ ] The query box works on the GitHub Pages address, on the computer of the first learner, in Chrome or Edge. Record the start time (manual step).
 
-No test covers an unexpected error in the worker, because we have no reliable method to cause one. It uses the same restart as the time limit.
+No test covers an unexpected error in the worker, because we have no reliable method to cause one. It uses the same restart as the time limit. We verified it one time with a simulated error event.
 
 ## Documents to update
 
-- [ADR 0001](../adrs/0001-sql-engine.md): the measured start time, and the reason to download the `.wasm` files ourselves
-- [ADR 0004](../adrs/0004-content-pipeline.md): the comparison of the two start options in a browser
+- [ADR 0001](../adrs/0001-sql-engine.md): the start time on the computer of the first learner
 
 ## Open questions
 

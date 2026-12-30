@@ -1,6 +1,6 @@
 # 0004: Content pipeline and sample databases
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-24: `COPY` replaces the conversion to `INSERT`. Changed on 2026-12-29: removed the hidden data. Changed on 2026-12-30: added the date format, the command, and the start times.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-24: `COPY` replaces the conversion to `INSERT`. Changed on 2026-12-29: removed the hidden data. Changed on 2026-12-30: added the date format, the command, and the comparison of the start times.
 
 ## Context
 
@@ -44,7 +44,7 @@ The pipeline has these steps:
 
 - **One folder for each table:** keeps the files of one table together. However, the table relationships are then in many files, and the load order is not visible.
 - **Conversion of the CSV files to `INSERT` statements:** needs our own code. `COPY` needs none, and its errors name the line and the column. The speed is similar.
-- **A database file from the build:** an almost empty PGlite export was about 4.5 MB. `COPY` loaded 200 rows in about 8 ms. However, PGlite started in about 0.5 seconds with the file, and in about 1.5 seconds without it (Node.js 26). We will [compare both options in a browser](../plans/engine-worker.md#start-with-a-preloaded-database).
+- **A database file from the build:** an almost empty PGlite export was about 4.5 MB. `COPY` loaded 200 rows in about 8 ms. In a worker in headless Chromium, PGlite started in about 0.5 seconds with the file, and in about 1.8 seconds without it. The owner decided on 2026-12-30 that this gain does not justify the extra download and pipeline step. If the start is too slow for the first learner, review this decision.
 
 ## Consequences
 

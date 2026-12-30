@@ -1,6 +1,6 @@
 # 0001: SQL engine
 
-**Status:** Accepted (2026-12-24)
+**Status:** Accepted (2026-12-24). Changed on 2026-12-30: added the download of the engine files.
 
 ## Context
 
@@ -37,4 +37,5 @@ Use PGlite in a Web Worker. It is the only candidate that passed every test in t
 
 - The browser can cache the files, but the engine must start again on each full page load. The site must start it while the learner reads. See [ADR 0005](0005-site-build.md).
 - PGlite ignored `statement_timeout` in our test. To stop a slow query, the page must terminate the worker and start a new one. This took about 1.7 seconds.
+- If PGlite 0.6.4 downloads its `.wasm` files and a download fails, its start never ends and gives no error. Our worker therefore downloads and compiles these files itself.
 - PostgreSQL has its own surprises. For example, `LIKE` is case-sensitive. The lessons must explain them.
