@@ -1,7 +1,7 @@
 # Result check
 
 **Status:** Draft (2026-12-30)
-**Needs:** [run-queries.md](run-queries.md)
+**Needs:** Load and Run ([complete](README.md#tracker)), and [engine-worker.md](engine-worker.md)
 **Decisions:** [ADR 0002](../adrs/0002-answer-checking.md), [ADR 0007](../adrs/0007-lesson-format.md), [ADR 0008](../adrs/0008-run-and-submit.md), [ADR 0010](../adrs/0010-difference-view.md)
 
 ## Goal
@@ -11,7 +11,7 @@ The content pipeline uses the same code in Node.js, so both always agree.
 
 ## Scope
 
-**Included:** the `result` check with `order_by`, and the operation Submit, with tests in Node.js.
+**Included:** the `result` check with `order_by`, and the operation Submit, with tests in Node.js. Also the second database and the Submit message in the Web Worker.
 
 **Not included:** the screens, the `state` and `structure` checks, and special rules for decimal numbers. The first lessons that need them add them.
 
@@ -37,6 +37,7 @@ The content pipeline uses the same code in Node.js, so both always agree.
 
 1. Write the comparison in `src/checker/`, with tests for each difference in ADR 0010.
 2. Add Submit to the engine.
+3. Add the second database and the Submit message to the worker.
 
 ## Done when
 

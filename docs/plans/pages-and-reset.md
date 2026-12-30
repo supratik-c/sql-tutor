@@ -1,32 +1,29 @@
-# Run queries
+# Pages of rows, and Reset
 
 **Status:** Draft (2026-12-30)
-**Needs:** The load of a sample database ([complete](README.md#tracker))
+**Needs:** Load and Run ([complete](README.md#tracker)), and [engine-worker.md](engine-worker.md)
 **Decisions:** [ADR 0001](../adrs/0001-sql-engine.md), [ADR 0008](../adrs/0008-run-and-submit.md)
 
 ## Goal
 
-The engine can run the SQL of the learner and return the rows or a clear error. It can also return to the start state.
+The learner can open all the rows of a result, one page at a time, and can return to the start state.
 
 ## Scope
 
-**Included:** the operations Load, Run, Page, and Reset, with tests in Node.js.
+**Included:** the operations Page and Reset, the SQL to run after the load, the repair of a failed transaction, and their messages in the Web Worker.
 
-**Not included:** Submit ([result-check.md](result-check.md)), and the Web Worker with the time limit ([engine-worker.md](engine-worker.md)).
+**Not included:** the screens, and Submit ([result-check.md](result-check.md)).
 
 ## Details
 
 | Operation | Input | Result |
 | --- | --- | --- |
-| Load | Start state: schema, data, and SQL to run after it | Ready, or an error |
-| Run | SQL | Columns, first page of rows, and total number of rows, or an SQL error. If there are several statements, the last one that returns rows supplies the result. |
+| Load (change) | Also the SQL to run after the load | Ready, or an error |
+| Run (change) | Also the page size | The first page of rows and the total number of rows, not all the rows |
 | Page | Page number | The rows of that page from the last Run |
 | Reset | None | The last loaded start state |
 
-- Load uses the functions in [load-database.ts](../../src/engine/load-database.ts).
-- An SQL error contains the message, the hint, and the position from PostgreSQL.
-- The code receives a database and does not know about the browser.
-- The engine returns each value as the text from PostgreSQL, and `NULL` as `null`. The default of PGlite changes a `date` into a JavaScript date with a time. The learner must see `2007-03-14`.
+The functions [loadDatabase](../../src/engine/load-database.ts) and [runQuery](../../src/engine/run-query.ts) exist. They receive a database and do not know about the browser. Keep this rule.
 
 ### Rows and pages
 
@@ -41,7 +38,6 @@ We used PGlite 0.6.4 in Node.js 24 and in headless Chromium. If you use a later 
 
 | Topic | Result |
 | --- | --- |
-| Values as text | Use the query options `rowMode: 'array'` and `parsers`, with a parser for each type that returns the text without a change. |
 | Failed transaction | `SELECT 1` gives the error `25P02`. `ROLLBACK` repairs the state. |
 | Reset | Run `ROLLBACK`, then `DISCARD ALL` as a separate command, because it fails inside a transaction. Then delete the schemas and the roles, and load the start state. |
 | Roles | Roles stay after all the schemas are deleted. Delete them separately. |
@@ -50,21 +46,20 @@ We used PGlite 0.6.4 in Node.js 24 and in headless Chromium. If you use a later 
 
 | Case | Expected behaviour |
 | --- | --- |
-| The editor is empty, or contains only a comment | Run does nothing and returns "no SQL". |
 | A result has more rows than one page | Run returns the first page and the total. Page returns the other pages. |
 | A query fails inside a transaction | The engine finds this state with a `SELECT 1` and runs `ROLLBACK`. |
-| Two result columns have the same name | Both columns stay in the result. The engine reads rows as lists, not as objects. |
+| Reset fails, for example after a change to system tables | The page restarts the worker. |
 
 ## Steps
 
-1. Write Load and Run, with values as text and SQL errors.
-2. Add Page.
-3. Add Reset and the repair of a failed transaction.
+1. Add Page.
+2. Add Reset, the SQL after the load, and the repair of a failed transaction.
+3. Add the messages to the worker.
 
 ## Done when
 
-- [ ] Tests cover each operation and each edge case above (Vitest).
-- [ ] A date appears as `2007-03-14` (Vitest).
+- [ ] Tests cover each operation and the first two edge cases above (Vitest).
+- [ ] A test covers a Reset that fails (Playwright).
 - [ ] A result of 5 rows has three pages if the page size is 2 (Vitest).
 
 ## Documents to update

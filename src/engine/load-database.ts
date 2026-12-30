@@ -20,3 +20,16 @@ export async function copyTable(db: PGliteInterface, table: string, csv: Blob): 
     await tx.query(`COPY "${table}" FROM '/dev/blob' WITH (FORMAT csv, HEADER match)`, [], { blob: csv })
   })
 }
+
+/** Loads a sample database into an empty database. The keys of `csvByTable` are the table names. */
+export async function loadDatabase(
+  db: PGliteInterface,
+  schema: string,
+  csvByTable: Record<string, string>,
+): Promise<void> {
+  for (const table of await createTables(db, schema)) {
+    const csv = csvByTable[table]
+    if (csv === undefined) throw new Error(`The table "${table}" has no CSV data.`)
+    await copyTable(db, table, new Blob([csv]))
+  }
+}
