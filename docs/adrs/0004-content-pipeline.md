@@ -1,6 +1,6 @@
 # 0004: Content pipeline and sample databases
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-24: `COPY` replaces the conversion to `INSERT`. Changed on 2026-12-29: removed the hidden data. Changed on 2026-12-30: added the date format, the command, and the comparison of the start times.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-24: `COPY` replaces the conversion to `INSERT`. Changed on 2026-12-29: removed the hidden data. Changed on 2026-12-30: added the date format, the command, the comparison of the start times, and the rule for table names.
 
 ## Context
 
@@ -24,6 +24,7 @@ content/
 Rules for a sample database:
 
 - Each folder in `databases/` is one group of related tables. A later group, such as a hospital, gets its own folder.
+- A table name is singular, such as `student`.
 - The CSV file name is the table name.
 - The pipeline loads the tables in the order of `schema.sql`, because foreign keys require a specific order.
 - PostgreSQL loads the CSV files with its `COPY` command, in the pipeline and in the browser. The first line must contain the column names in the order of the table.
