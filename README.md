@@ -19,7 +19,8 @@ To start the development server, run `npm run dev`. Then open the address that t
 | --- | --- |
 | `npm run lint` | Finds common errors and imports that are not permitted |
 | `npm test` | Runs the unit tests |
-| `npm run build` | Checks the types and builds the site in `dist/` |
+| `npm run content` | Loads the sample databases in `content/` and reports errors in their files |
+| `npm run build` | Checks the types and the content, and builds the site in `dist/` |
 | `npm run preview` | Shows the build |
 | `npm run test:e2e` | Runs the browser tests on the build |
 

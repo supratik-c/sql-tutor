@@ -8,8 +8,10 @@
     "types": ["vite/client", "node"],
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "*.config.ts"]
+  "include": ["src", "pipeline", "tests", "*.config.ts"]
 }

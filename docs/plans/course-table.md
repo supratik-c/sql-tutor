@@ -1,7 +1,7 @@
 # Course table
 
 **Status:** Draft (2026-12-24)
-**Needs:** [content-pipeline.md](content-pipeline.md), to load and test the data
+**Needs:** Nothing. `npm run content` loads and tests the data.
 **Decisions:** [ADR 0004](../adrs/0004-content-pipeline.md)
 
 ## Goal

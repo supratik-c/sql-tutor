@@ -1,7 +1,7 @@
 # First lessons: SELECT and LIMIT
 
 **Status:** Draft (2026-12-24)
-**Needs:** [student-table.md](student-table.md) and [course-table.md](course-table.md). The lesson page must exist to show the lessons.
+**Needs:** The `student` table ([complete](README.md#tracker)) and [course-table.md](course-table.md). The lesson page must exist to show the lessons.
 **Decisions:** [ADR 0004](../adrs/0004-content-pipeline.md), [ADR 0007](../adrs/0007-lesson-format.md)
 
 ## Goal
