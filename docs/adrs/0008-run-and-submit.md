@@ -16,7 +16,7 @@ The editor has three buttons:
 
 When the learner opens a different lesson or continues to the next question, the site loads the start state of that question. Only the experiments of the learner disappear.
 
-The question file selects the check:
+The question selects the check:
 
 - A `SELECT` does not change the tables, so Submit compares the rows.
 - An `INSERT`, `UPDATE`, or `CREATE` can return no rows, so Submit compares the tables.

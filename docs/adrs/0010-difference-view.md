@@ -8,7 +8,7 @@ Many wrong answers cause no SQL error. The learner then needs to know why the re
 
 ## Decision
 
-After a wrong Submit, the site compares the result with the result of the reference solution and explains the difference. The site creates these messages. The question file does not contain them.
+After a wrong Submit, the site compares the result with the result of the reference solution and explains the difference. The site creates these messages. The lesson file does not contain them.
 
 | Problem | Explanation |
 | --- | --- |

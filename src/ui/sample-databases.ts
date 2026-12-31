@@ -1,4 +1,4 @@
-import type { SampleDatabase } from '../engine/engine-worker'
+import type { SampleDatabase } from '../content/site-content'
 
 const files = import.meta.glob<string>(['/content/databases/*/schema.sql', '/content/databases/*/data/*.csv'], {
   query: '?raw',

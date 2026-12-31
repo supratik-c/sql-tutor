@@ -2,16 +2,11 @@ import { PGlite } from '@electric-sql/pglite'
 import pgliteData from '@electric-sql/pglite/pglite.data?url'
 import initdbWasm from '@electric-sql/pglite/initdb.wasm?url'
 import pgliteWasm from '@electric-sql/pglite/pglite.wasm?url'
+import type { ResultQuestion, SampleDatabase } from '../content/site-content'
 import { createCopy, saveSnapshot, type EngineFiles } from './copy-database'
 import { loadDatabase, runSetup } from './load-database'
 import { runQuery, type QueryResult } from './run-query'
-import { submit, type ResultQuestion, type SubmitResult } from './submit'
-
-export interface SampleDatabase {
-  schema: string
-  /** The keys are the table names. */
-  csvByTable: Record<string, string>
-}
+import { submit, type SubmitResult } from './submit'
 
 export type WorkerRequest =
   | { type: 'start'; database: SampleDatabase; setup: string[] }
