@@ -30,5 +30,5 @@ Delete the idea file, its line in the list, and each link to it.
 - [Practice database](practice-database.md)
 - [Review questions](review-questions.md)
 - [Story](story.md)
-- [Tests in the question file](question-file-tests.md)
+- [Tests in a question](question-file-tests.md)
 - [Varied questions](varied-questions.md)

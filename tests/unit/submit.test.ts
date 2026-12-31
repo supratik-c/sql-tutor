@@ -1,7 +1,8 @@
 import { PGlite } from '@electric-sql/pglite'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'vitest'
+import type { ResultQuestion } from '../../src/content/site-content'
 import { createCopy, saveSnapshot } from '../../src/engine/copy-database'
-import { submit, type ResultQuestion } from '../../src/engine/submit'
+import { submit } from '../../src/engine/submit'
 
 // The start of PGlite needs about 2 seconds.
 const TIMEOUT_MS = 30_000
