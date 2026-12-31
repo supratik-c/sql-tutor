@@ -1,0 +1,26 @@
+title: Read a table with SELECT
+database: university
+questions:
+  - id: all-courses
+    tables: [course]
+    task: Show all the columns of the `course` table.
+    solution: SELECT * FROM course
+    check: { type: result }
+    hints:
+      - Which symbol means "all the columns"?
+      - Write `*` after `SELECT`, and the name of the table after `FROM`.
+    wrong_answers:
+      - SELECT * FROM student
+      - SELECT title FROM course
+
+  - id: course-credits
+    tables: [course]
+    task: Show the title and the credits of each course, in that order.
+    solution: SELECT title, credits FROM course
+    check: { type: result }
+    hints:
+      - Which two columns does the task name?
+      - Write both columns after `SELECT`, with a comma between them.
+    wrong_answers:
+      - SELECT credits, title FROM course
+      - SELECT title credits FROM course
