@@ -1,6 +1,6 @@
 # 0003: Progress storage
 
-**Status:** Accepted (2026-12-24)
+**Status:** Accepted (2026-12-24). Changed on 2026-12-31: the store is the only source for the work of the learner.
 
 ## Context
 
@@ -11,6 +11,7 @@ Web apps on the home screen are exempt ([WebKit policy](https://webkit.org/track
 ## Decision
 
 - Store a small, versioned JSON object in `localStorage`. It contains the completed questions, the last answers, and the hints used.
+- The store is the only source for what the learner did. Other parts, such as the rule that opens the next question, read it and do not keep their own record.
 - Let the learner export the progress to a file and import it again.
 
 The site does not save database files. It builds the database again from the content files. See [ADR 0007](0007-lesson-format.md).
