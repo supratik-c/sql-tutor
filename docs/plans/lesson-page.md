@@ -89,7 +89,7 @@ The engine starts when the learner opens the first lesson, and continues to run 
 
 The browser tests for lessons use a separate build with invented content in `tests/fixtures/content/`. The published build contains only the real content.
 
-- [ ] The plugin output for the test content contains the lesson, its questions, and the sample database, but not `wrong_answers` (Vitest).
+- [x] The plugin output for the test content contains the lesson, its questions, and the sample database, but not `wrong_answers` (Vitest).
 - [ ] The three tests of the query box pass on the lesson page (Playwright).
 - [ ] A learner can run a query, submit a wrong answer, submit a correct answer, and open the next question (Playwright).
 - [ ] A learner can open the second question without an answer to the first one, and can return (Playwright).

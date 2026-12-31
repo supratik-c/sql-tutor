@@ -1,9 +1,9 @@
 // Temporary: the lesson page replaces this file. Before you delete it, read
 // docs/plans/lesson-page.md. It tells what to do with its tests.
 import { useEffect, useState, type FormEvent } from 'react'
+import content from 'virtual:content'
 import { QUERY_TIMEOUT_SECONDS } from '../../../config'
 import { startEngine, type Engine, type RunResult } from '../../../engine/engine'
-import { getSampleDatabase } from '../../sample-databases'
 
 /** A very large table can block the page. */
 const MAX_ROWS = 100
@@ -19,7 +19,7 @@ let start: Promise<StartedEngine> | undefined
 
 function getEngine(): Promise<StartedEngine> {
   const startTime = performance.now()
-  start ??= startEngine(getSampleDatabase('university'), [], QUERY_TIMEOUT_SECONDS * 1000).then((engine) => ({
+  start ??= startEngine(content.databases.university, [], QUERY_TIMEOUT_SECONDS * 1000).then((engine) => ({
     engine,
     seconds: (performance.now() - startTime) / 1000,
   }))
