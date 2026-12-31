@@ -19,7 +19,7 @@ let start: Promise<StartedEngine> | undefined
 
 function getEngine(): Promise<StartedEngine> {
   const startTime = performance.now()
-  start ??= startEngine(getSampleDatabase('university'), QUERY_TIMEOUT_SECONDS * 1000).then((engine) => ({
+  start ??= startEngine(getSampleDatabase('university'), [], QUERY_TIMEOUT_SECONDS * 1000).then((engine) => ({
     engine,
     seconds: (performance.now() - startTime) / 1000,
   }))

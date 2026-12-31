@@ -1,6 +1,6 @@
 import { PGlite } from '@electric-sql/pglite'
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest'
-import { loadDatabase } from '../../src/engine/load-database'
+import { loadDatabase, runSetup } from '../../src/engine/load-database'
 
 // The start of PGlite needs about 2 seconds.
 const TIMEOUT_MS = 30_000
@@ -27,4 +27,13 @@ test('loads the rows of each table', async () => {
 
 test('rejects a table without CSV data', async () => {
   await expect(loadDatabase(db, 'CREATE TABLE customer (id int);', {})).rejects.toThrow('customer')
+})
+
+test('runs the items of a setup in order, and stops at an item that fails', async () => {
+  // The items have no semicolon, as in a question file.
+  await runSetup(db, ['CREATE TABLE club (name text)', "INSERT INTO club VALUES ('Chess')"])
+  expect((await db.query('SELECT name FROM club')).rows).toEqual([{ name: 'Chess' }])
+
+  await expect(runSetup(db, ['SELECT nme', 'DROP TABLE club'])).rejects.toThrow('nme')
+  expect((await db.query('SELECT name FROM club')).rows).toHaveLength(1)
 })

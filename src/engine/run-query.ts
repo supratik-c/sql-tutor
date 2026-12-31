@@ -29,6 +29,8 @@ export async function runQuery(db: PGliteInterface, sql: string): Promise<QueryR
     return { status: results.some((result) => result.command) ? 'no-rows' : 'no-sql' }
   } catch (error) {
     if (!(error instanceof messages.DatabaseError)) throw error
+    // An error inside a transaction blocks all later queries. Without a transaction, this has no effect.
+    await db.exec('ROLLBACK')
     return {
       status: 'sql-error',
       code: error.code,

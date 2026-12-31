@@ -1,6 +1,6 @@
 # Content pipeline
 
-**Status:** Draft (2026-12-24). Changed on 2026-12-30: a separate part now loads the sample databases.
+**Status:** Draft (2026-12-24). Changed on 2026-12-30: a separate part now loads the sample databases. Changed on 2026-12-31: added the setup of a question.
 **Needs:** the result check ([complete](README.md#tracker)), because the pipeline uses the same check
 **Decisions:** [ADR 0004](../adrs/0004-content-pipeline.md), [ADR 0007](../adrs/0007-lesson-format.md)
 
@@ -23,6 +23,8 @@ The owner can add or change a lesson with only content files. An error in the co
 - The plugin receives the content folder as an input, so that a test build can use a different folder.
 - The plugin does not put `wrong_answers` in the site, because only the pipeline uses them.
 - The plugin replaces the imports in [sample-databases.ts](../../src/ui/sample-databases.ts). The input of the engine does not change.
+- The setup of a question is a list: `setup.sql`, if it exists, and then the solutions of the earlier questions in order. The shared code builds this list for each question, and the plugin supplies it to the site. The pipeline and the site therefore always have the same [start state](../adrs/0007-lesson-format.md#start-state-of-a-question).
+- For each solution and each wrong answer, the pipeline makes a new copy of the sample database, runs the setup, and calls [submit](../../src/engine/submit.ts). The site does the same.
 - The `yaml` package reads the questions. The `zod` package validates them and supplies the TypeScript types.
 
 The content folder is an input of the pipeline and of the Vite plugin. The [test rules](../../AGENTS.md#test-rules) do not permit tests that read `content/`, so the tests use `tests/fixtures/content/`:
@@ -39,6 +41,7 @@ The validation reports these errors:
 | Lesson | Missing `lesson.md`, no questions, or two lessons or questions with the same number |
 | Question | Unknown field, missing field, `id` that exists two times, or unknown table in `tables` |
 | Question | An `order_by` column that is not in the result |
+| Lesson | A `setup.sql` that fails |
 | Question | A solution that fails, or a wrong answer that passes |
 
 Each message contains the file path, the problem, and the PostgreSQL error, if there is one.

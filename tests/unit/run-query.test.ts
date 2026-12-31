@@ -47,3 +47,9 @@ test('returns an SQL error with its code, hint, and position', async () => {
     position: 8,
   })
 })
+
+test('repairs a failed transaction', async () => {
+  await runQuery(db, 'BEGIN')
+  expect(await runQuery(db, 'SELECT nme')).toMatchObject({ status: 'sql-error' })
+  expect(await runQuery(db, 'SELECT 1 AS a')).toMatchObject({ status: 'rows' })
+})

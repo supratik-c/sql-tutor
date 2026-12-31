@@ -1,4 +1,4 @@
-import type { StartState } from '../engine/engine-worker'
+import type { SampleDatabase } from '../engine/engine-worker'
 
 const files = import.meta.glob<string>(['/content/databases/*/schema.sql', '/content/databases/*/data/*.csv'], {
   query: '?raw',
@@ -7,7 +7,7 @@ const files = import.meta.glob<string>(['/content/databases/*/schema.sql', '/con
 })
 
 /** Finds the files of a sample database. The name is its folder in content/databases/. */
-export function getSampleDatabase(name: string): StartState {
+export function getSampleDatabase(name: string): SampleDatabase {
   const folder = `/content/databases/${name}/`
   const schema = files[`${folder}schema.sql`]
   if (schema === undefined) throw new Error(`The sample database "${name}" does not exist.`)
