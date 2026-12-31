@@ -1,5 +1,5 @@
-// Temporary: the lesson page replaces this file. Before you delete it, read the
-// notes for the lesson page in docs/plans/README.md. They tell what to do with its tests.
+// Temporary: the lesson page replaces this file. Before you delete it, read
+// docs/plans/lesson-page.md. It tells what to do with its tests.
 import { useEffect, useState, type FormEvent } from 'react'
 import { QUERY_TIMEOUT_SECONDS } from '../../../config'
 import { startEngine, type Engine, type RunResult } from '../../../engine/engine'
