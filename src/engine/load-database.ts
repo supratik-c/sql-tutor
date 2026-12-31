@@ -33,3 +33,11 @@ export async function loadDatabase(
     await copyTable(db, table, new Blob([csv]))
   }
 }
+
+/**
+ * Changes a new sample database into the start state of a question. Rejects at the first item that fails.
+ * The items are separate commands, because a solution can have no final semicolon.
+ */
+export async function runSetup(db: PGliteInterface, setup: string[]): Promise<void> {
+  for (const sql of setup) await db.exec(sql)
+}
