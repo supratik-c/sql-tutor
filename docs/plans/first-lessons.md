@@ -76,7 +76,7 @@ We tested the solutions and wrong answers with `submit` and the current tables o
 
 ## Done when
 
-- [ ] Each solution passes and each wrong answer fails (pipeline).
+- [x] Each solution passes and each wrong answer fails (pipeline).
 - [ ] `npm run content` needs less than 30 seconds (workflow log).
 
 ## Documents to update

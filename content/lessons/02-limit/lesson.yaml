@@ -1,0 +1,26 @@
+title: Show only some rows with LIMIT
+database: university
+questions:
+  - id: five-students
+    tables: [student]
+    task: Show all the columns of the `student` table, but only 5 rows.
+    solution: SELECT * FROM student LIMIT 5
+    check: { type: result }
+    hints:
+      - Which part of a query sets the number of rows?
+      - Write `LIMIT` and the number at the end of the query.
+    wrong_answers:
+      - SELECT * FROM student
+      - SELECT * FROM student LIMIT 10
+
+  - id: three-course-titles
+    tables: [course]
+    task: Show the titles of 3 courses.
+    solution: SELECT title FROM course LIMIT 3
+    check: { type: result }
+    hints:
+      - Which column does the task name, and how many rows does it ask for?
+      - Name the column after `SELECT`, and put `LIMIT` after the name of the table.
+    wrong_answers:
+      - SELECT title FROM course
+      - SELECT * FROM course LIMIT 3
