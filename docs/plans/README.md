@@ -42,7 +42,7 @@ The order of the stages is a proposal. "No plan" means that somebody must write 
 | 1. Foundation | Project setup, tests, and GitHub Pages | Done | [src/ui/](../../src/ui/), [tests/](../../tests/), [workflow](../../.github/workflows/publish-pages.yml) |
 | 1. Foundation | Load of a sample database, and its check in the build | Done | [load-database.ts](../../src/engine/load-database.ts), [pipeline/](../../pipeline/) |
 | 1. Foundation | Load and Run for the engine | Done | [load-database.ts](../../src/engine/load-database.ts), [run-query.ts](../../src/engine/run-query.ts) |
-| 1. Foundation | Engine in a Web Worker, with a temporary query box | Done | [engine.ts](../../src/engine/engine.ts), [engine-worker.ts](../../src/engine/engine-worker.ts), [TemporaryQueryBox.tsx](../../src/ui/pages/home/TemporaryQueryBox.tsx) |
+| 1. Foundation | Engine in a Web Worker | Done | [engine.ts](../../src/engine/engine.ts), [engine-worker.ts](../../src/engine/engine-worker.ts) |
 | 1. Foundation | Result check | Done | [checker/](../../src/checker/), [submit.ts](../../src/engine/submit.ts), [copy-database.ts](../../src/engine/copy-database.ts) |
 | 1. Foundation | Start state of a question, and Reset | Done | [engine.ts](../../src/engine/engine.ts), [engine-worker.ts](../../src/engine/engine-worker.ts), [load-database.ts](../../src/engine/load-database.ts) |
 | 1. Foundation | Content pipeline: check of the lesson files and their SQL | Done | [pipeline/](../../pipeline/), [lesson-file.ts](../../src/content/lesson-file.ts) |

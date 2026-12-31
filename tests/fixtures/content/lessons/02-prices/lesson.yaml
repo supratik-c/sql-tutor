@@ -1,0 +1,11 @@
+title: Prices
+database: shop
+questions:
+  - id: item-prices
+    tables: [item]
+    task: Show the prices.
+    solution: SELECT price FROM item
+    check: { type: result }
+    hints: []
+    wrong_answers:
+      - SELECT name FROM item

@@ -32,7 +32,7 @@ npx playwright install --only-shell --no-remove chromium
 
 If a system library is missing, add `--with-deps` to the command. This option needs administrator rights.
 
-Before you run the browser tests, run `npm run build`. The tests use the files in `dist/`.
+Before you run the browser tests, run `npm run build`. One test uses the files in `dist/`. The tests of the lesson page create a separate build in `dist-test/`, with the invented content in `tests/fixtures/content/`.
 
 ## Add a lesson
 
@@ -44,4 +44,4 @@ A new lesson needs only content files. [ADR 0007](docs/adrs/0007-lesson-format.m
 4. If the lesson needs extra tables or rows, create them in `setup.sql`.
 5. Run `npm run content`, and correct each error that it reports.
 
-The site does not show the lessons yet. The [tracker](docs/plans/README.md#tracker) shows the status of the lesson page.
+The home page then shows the lesson. If `npm run dev` runs, the page updates when you save a file. It does not run the SQL of the lesson, so step 5 is still necessary.
