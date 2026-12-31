@@ -1,6 +1,6 @@
 # 0002: Answer checks
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-29: the check uses only one data set.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: the check uses only one data set. Changed on 2026-12-31: a copy supplies the start state.
 
 ## Context
 
@@ -33,6 +33,6 @@ Rules for the result check:
 ## Consequences
 
 - An automated test can run every reference solution in Node.js, because PGlite also runs there.
-- The checker must build the [start state of the question](0007-lesson-format.md) before each check. A rollback is not safe, because the learner can run `COMMIT`. A rebuild with 50 students took about 5 ms in Node.js.
+- The checker must build the [start state of the question](0007-lesson-format.md) before each check. A rollback is not safe, because the learner can run `COMMIT`. On the site, each check uses a new copy of a saved start state. [ADR 0008](0008-run-and-submit.md#consequences) describes the cost.
 - An answer that is correct only by chance passes. For example, `WHERE id = 37` passes if the task asks for the students from one city, and only student 37 lives there. The owner accepts this risk.
 - The solutions are visible in the source of the page. This is acceptable for a learning tool.

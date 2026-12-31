@@ -1,6 +1,6 @@
 # 0008: Run, Submit, and Reset buttons
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-29: removed the hidden data.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: removed the hidden data. Changed on 2026-12-31: each Submit and each Reset uses a new copy.
 
 ## Context
 
@@ -41,5 +41,5 @@ The question file selects the check:
 ## Consequences
 
 - The editor must accept more than one statement.
-- Submit needs a second copy of the database. In headless Chromium, PGlite made a copy in about 0.2 seconds.
-- Reset must also remove open transactions, session settings, and extra schemas. A test version took about 3 ms.
+- The engine keeps a saved start state, and prepares a copy of it in advance for the next Submit or Reset. In headless Chromium, one copy took about 0.25 seconds. The saved state and the copy used about 150 MB of memory.
+- A copy is used only one time. Open transactions, settings, roles, and extra schemas therefore cannot stay after a Submit or a Reset.

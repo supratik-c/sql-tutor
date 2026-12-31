@@ -56,7 +56,7 @@ Lesson content (built files) ──> Lesson UI ──> Progress store (localStor
 | Part | Responsibility | Decision |
 | --- | --- | --- |
 | [SQL engine](../src/engine/) | Runs the SQL of the learner in the browser | [ADR 0001](adrs/0001-sql-engine.md) |
-| Checker | Decides if an answer is correct, and explains the difference | [ADR 0002](adrs/0002-answer-checking.md) |
+| [Checker](../src/checker/) | Decides if an answer is correct, and explains the difference | [ADR 0002](adrs/0002-answer-checking.md) |
 | Progress store | Keeps the progress of the learner | [ADR 0003](adrs/0003-progress-storage.md) |
 | [Content pipeline](../pipeline/) | Validates, tests, and compiles the content files | [ADR 0004](adrs/0004-content-pipeline.md) |
 | Lesson content | Defines the lessons, questions, and hints | [ADR 0007](adrs/0007-lesson-format.md) |

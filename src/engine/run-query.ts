@@ -7,7 +7,7 @@ export type QueryResult =
   /** The text is empty or contains only comments. */
   | { status: 'no-sql' }
   /** `position` is the number of the character in the SQL, and the first character is 1. */
-  | { status: 'sql-error'; message: string; hint?: string; position?: number }
+  | { status: 'sql-error'; code?: string; message: string; hint?: string; position?: number }
 
 // The default parsers change a date into a JavaScript date with a time.
 // The proxy supplies a parser for each type. The `types` export of PGlite does not include array types.
@@ -31,6 +31,7 @@ export async function runQuery(db: PGliteInterface, sql: string): Promise<QueryR
     if (!(error instanceof messages.DatabaseError)) throw error
     return {
       status: 'sql-error',
+      code: error.code,
       message: error.message,
       hint: error.hint,
       position: error.position === undefined ? undefined : Number(error.position),

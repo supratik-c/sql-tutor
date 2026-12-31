@@ -37,10 +37,11 @@ test('separates a command without rows from text without SQL', async () => {
   expect(await runQuery(db, '-- only a comment')).toEqual({ status: 'no-sql' })
 })
 
-test('returns an SQL error with its hint and position', async () => {
+test('returns an SQL error with its code, hint, and position', async () => {
   await db.exec('CREATE TABLE item (name text)')
   expect(await runQuery(db, 'SELECT nme FROM item')).toEqual({
     status: 'sql-error',
+    code: '42703',
     message: expect.stringContaining('nme'),
     hint: expect.stringContaining('item.name'),
     position: 8,

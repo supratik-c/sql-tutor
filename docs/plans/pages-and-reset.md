@@ -1,7 +1,7 @@
 # Pages of rows, and Reset
 
-**Status:** Draft (2026-12-30)
-**Needs:** Load and Run, and the Web Worker ([both complete](README.md#tracker))
+**Status:** Draft (2026-12-30). Changed on 2026-12-31: Reset uses the prepared copy.
+**Needs:** Load and Run, and the Web Worker ([both complete](README.md#tracker)). Also the [result check](result-check.md), because Reset uses its prepared copy.
 **Decisions:** [ADR 0001](../adrs/0001-sql-engine.md), [ADR 0008](../adrs/0008-run-and-submit.md)
 
 ## Goal
@@ -32,6 +32,12 @@ The owner decided on 2026-12-30 that the learner can open all the rows of a resu
 - The engine receives the page size as an input, so that a test can use a small value. The site supplies it from the constant `ROWS_PER_PAGE` in `src/config.ts`.
 - The engine keeps the full result of the last Run, and returns one page at a time.
 
+### Reset
+
+Reset closes the learner database and replaces it with the [prepared copy](result-check.md#copies-of-the-start-state). The worker then prepares the next copy. Reset needs no SQL that deletes tables, schemas, or roles.
+
+The engine must save the snapshot after the SQL that runs after the load. The snapshot then contains the complete start state.
+
 ### Results of our PGlite tests
 
 We used PGlite 0.6.4 in Node.js 24 and in headless Chromium. If you use a later version, test these points again.
@@ -39,8 +45,6 @@ We used PGlite 0.6.4 in Node.js 24 and in headless Chromium. If you use a later 
 | Topic | Result |
 | --- | --- |
 | Failed transaction | `SELECT 1` gives the error `25P02`. `ROLLBACK` repairs the state. |
-| Reset | Run `ROLLBACK`, then `DISCARD ALL` as a separate command, because it fails inside a transaction. Then delete the schemas and the roles, and load the start state. |
-| Roles | Roles stay after all the schemas are deleted. Delete them separately. |
 
 ## Edge cases
 
@@ -48,7 +52,6 @@ We used PGlite 0.6.4 in Node.js 24 and in headless Chromium. If you use a later 
 | --- | --- |
 | A result has more rows than one page | Run returns the first page and the total. Page returns the other pages. |
 | A query fails inside a transaction | The engine finds this state with a `SELECT 1` and runs `ROLLBACK`. |
-| Reset fails, for example after a change to system tables | The page restarts the worker. |
 
 ## Steps
 
@@ -58,8 +61,7 @@ We used PGlite 0.6.4 in Node.js 24 and in headless Chromium. If you use a later 
 
 ## Done when
 
-- [ ] Tests cover each operation and the first two edge cases above (Vitest).
-- [ ] A test covers a Reset that fails (Playwright).
+- [ ] Tests cover each operation and each edge case above (Vitest).
 - [ ] A result of 5 rows has three pages if the page size is 2 (Vitest).
 
 ## Documents to update
