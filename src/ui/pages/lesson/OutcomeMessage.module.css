@@ -1,0 +1,20 @@
+.correct,
+.wrong {
+  margin-block: var(--space-page);
+  padding: var(--space-page);
+  border-left: 0.25rem solid;
+}
+
+.correct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-page);
+  border-color: var(--color-correct);
+  background: var(--color-correct-background);
+}
+
+.wrong {
+  border-color: var(--color-wrong);
+  background: var(--color-wrong-background);
+}

@@ -1,0 +1,9 @@
+.result {
+  margin-block: var(--space-page);
+  overflow-x: auto;
+}
+
+.pages {
+  display: flex;
+  gap: var(--space-small);
+}

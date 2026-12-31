@@ -1,6 +1,41 @@
 @layer base {
   body {
-    margin: var(--space-page);
+    max-width: var(--width-page);
+    margin: var(--space-page) auto;
+    padding-inline: var(--space-page);
     font-family: var(--font-body);
+    line-height: 1.5;
+  }
+
+  button {
+    padding: var(--space-small) var(--space-page);
+    font: inherit;
+  }
+
+  code {
+    padding-inline: 0.2em;
+    background: var(--color-code-background);
+    font-family: var(--font-code);
+  }
+
+  pre {
+    padding: var(--space-page);
+    overflow-x: auto;
+    background: var(--color-code-background);
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.25rem var(--space-small);
+    border: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  th {
+    background: var(--color-code-background);
   }
 }
