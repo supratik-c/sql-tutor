@@ -12,3 +12,13 @@ CREATE TABLE student (
   city          text NOT NULL,
   year          int  NOT NULL CHECK (year BETWEEN 1 AND 4)
 );
+
+-- Later lessons on groups and text search need these cases in the rows:
+-- departments of different sizes, at least one department with only one course,
+-- and titles that share a word.
+CREATE TABLE course (
+  id         int  PRIMARY KEY,
+  title      text NOT NULL UNIQUE,
+  department text NOT NULL,
+  credits    int  NOT NULL CHECK (credits IN (10, 20, 30))
+);

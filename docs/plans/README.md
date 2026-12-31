@@ -47,7 +47,7 @@ The order of the stages is a proposal. "No plan" means that somebody must write 
 | 1. Foundation | Pages of rows, and Reset | Draft | [pages-and-reset.md](pages-and-reset.md) |
 | 1. Foundation | Content pipeline | Draft | [content-pipeline.md](content-pipeline.md) |
 | 2. First lessons | `student` table | Done | [schema.sql](../../content/databases/university/schema.sql), [student.csv](../../content/databases/university/data/student.csv) |
-| 2. First lessons | `course` table | Draft | [course-table.md](course-table.md) |
+| 2. First lessons | `course` table | Done | [schema.sql](../../content/databases/university/schema.sql), [course.csv](../../content/databases/university/data/course.csv) |
 | 2. First lessons | Lessons on `SELECT` and `LIMIT` | Draft | [first-lessons.md](first-lessons.md) |
 | 2. First lessons | Lesson page: editor, Run, Submit, Reset, hints | No plan | |
 | 2. First lessons | Difference view | No plan | |

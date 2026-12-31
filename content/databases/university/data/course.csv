@@ -1,0 +1,17 @@
+id,title,department,credits
+1,Introduction to Statistics,Mathematics,20
+2,Calculus,Mathematics,20
+3,Probability,Mathematics,10
+4,Linear Algebra,Mathematics,10
+5,Introduction to Programming,Computing,20
+6,Databases,Computing,20
+7,Data Visualisation,Computing,10
+8,Principles of Economics,Economics,20
+9,Econometrics,Economics,30
+10,Modern History,History,20
+11,History of Science,History,10
+12,Academic Writing,Languages,10
+13,Introduction to Biology,Biology,20
+14,Genetics,Biology,10
+15,Introduction to Physics,Physics,20
+16,Introduction to Chemistry,Chemistry,20
