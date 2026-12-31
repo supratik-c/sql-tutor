@@ -47,4 +47,5 @@ The question file selects the check:
 
 - The editor must accept more than one statement.
 - The engine saves the sample database one time, and prepares a copy of it in advance for the next Submit or Reset. It then runs the setup of the question on that copy. The setup is `setup.sql` and the [solutions of the earlier questions](0007-lesson-format.md#start-state-of-a-question). Five small statements took 5 to 17 ms in Node.js. In headless Chromium, one copy took about 0.25 seconds. The saved state and the copy used about 150 MB of memory. Submit needed about 4 ms with a ready copy.
+- The engine does the operations in the order of the calls. Without this rule, a second call during a query could take the answer of the first one.
 - A copy is used only one time. Open transactions, settings, roles, and extra schemas therefore cannot stay after a Submit or a Reset.
