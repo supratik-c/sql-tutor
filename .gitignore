@@ -15,6 +15,7 @@ blob-report/
 *.log
 
 # Local settings and secrets
+.claude/worktrees/
 .env
 .env.*
 !.env.example
