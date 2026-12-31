@@ -20,7 +20,7 @@ The owner can add or change a lesson with only content files. An error in the co
 - The owner decided on 2026-12-30 to do as much work as possible in the build. A Vite plugin therefore supplies all the content to the site: the lessons and the sample databases.
 - The plugin converts the YAML to objects and the Markdown to HTML. The site contains no package for YAML or Markdown.
 - The plugin and `npm run content` use the same code to read and validate the files. Only `npm run content` runs the SQL, because this is slow. In development, a changed content file updates the page.
-- The plugin receives the content folder as an input, so that a test build can use a different folder.
+- The plugin receives the content folder as an input, so that a test can use a different folder.
 - The plugin does not put `wrong_answers` in the site, because only the pipeline uses them.
 - The plugin replaces the imports in [sample-databases.ts](../../src/ui/sample-databases.ts). The input of the engine does not change.
 - The setup of a question is a list: `setup.sql`, if it exists, and then the solutions of the earlier questions in order. The shared code builds this list for each question, and the plugin supplies it to the site. The pipeline and the site therefore always have the same [start state](../adrs/0007-lesson-format.md#start-state-of-a-question).
@@ -31,7 +31,7 @@ The content folder is an input of the pipeline and of the Vite plugin. The [test
 
 - This folder contains one small, valid example with invented content.
 - Each test for an error changes one file in a temporary copy of this folder.
-- The browser tests for lessons use a separate build with this content. The published build contains only the real content.
+- The [lesson page](README.md#notes-for-features-without-a-plan) adds the browser tests for lessons, because they need that page.
 
 The validation reports these errors:
 
@@ -62,7 +62,7 @@ Each message contains the file path, the problem, and the PostgreSQL error, if t
 ## Done when
 
 - [ ] A test with incorrect content exists for each error above, and verifies the file path and the type of error (Vitest).
-- [ ] A new lesson in the test content appears on the site without a change to the code (Playwright).
+- [ ] The plugin output for the test content contains the lesson, its questions, and the sample database, but not `wrong_answers` (Vitest).
 - [ ] The complete run for the first lessons needs less than 30 seconds (workflow log).
 
 ## Documents to update
