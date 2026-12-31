@@ -37,9 +37,11 @@ The question file selects the check:
 - **One button:** simpler, but each experiment is then an answer.
 - **Run always starts from a clean database:** Run and Submit always agree, but this is not how a real database behaves.
 - **Submit checks the tables that Run changed:** a repeated Run can then make a correct answer wrong. For example, `UPDATE ... SET grade = grade + 5` adds 10 after two runs.
+- **A copy at the moment of Submit:** simpler, but each Submit then waits about 0.25 seconds. The owner decided against it on 2026-12-31.
+- **A permanent second database, with a reset for each Submit:** the reset must remove each type of leftover separately. After `DISCARD ALL` and a new `public` schema, roles, other schemas, large objects, and the settings from `ALTER DATABASE` and `ALTER ROLE` stayed in our test.
 
 ## Consequences
 
 - The editor must accept more than one statement.
-- The engine keeps a saved start state, and prepares a copy of it in advance for the next Submit or Reset. In headless Chromium, one copy took about 0.25 seconds. The saved state and the copy used about 150 MB of memory.
+- The engine keeps a saved start state, and prepares a copy of it in advance for the next Submit or Reset. In headless Chromium, one copy took about 0.25 seconds. The saved state and the copy used about 150 MB of memory. Submit needed about 4 ms with a ready copy.
 - A copy is used only one time. Open transactions, settings, roles, and extra schemas therefore cannot stay after a Submit or a Reset.

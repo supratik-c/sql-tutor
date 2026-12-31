@@ -1,7 +1,7 @@
 # Pages of rows, and Reset
 
 **Status:** Draft (2026-12-30). Changed on 2026-12-31: Reset uses the prepared copy.
-**Needs:** Load and Run, and the Web Worker ([both complete](README.md#tracker)). Also the [result check](result-check.md), because Reset uses its prepared copy.
+**Needs:** Load and Run, the Web Worker, and the result check ([all complete](README.md#tracker))
 **Decisions:** [ADR 0001](../adrs/0001-sql-engine.md), [ADR 0008](../adrs/0008-run-and-submit.md)
 
 ## Goal
@@ -12,7 +12,7 @@ The learner can open all the rows of a result, one page at a time, and can retur
 
 **Included:** the operations Page and Reset, the SQL to run after the load, the repair of a failed transaction, and their messages in the Web Worker.
 
-**Not included:** the screens, and Submit ([result-check.md](result-check.md)).
+**Not included:** the screens, and Submit ([complete](../../src/engine/submit.ts)).
 
 ## Details
 
@@ -34,7 +34,7 @@ The owner decided on 2026-12-30 that the learner can open all the rows of a resu
 
 ### Reset
 
-Reset closes the learner database and replaces it with the [prepared copy](result-check.md#copies-of-the-start-state). The worker then prepares the next copy. Reset needs no SQL that deletes tables, schemas, or roles.
+Reset closes the learner database and replaces it with the [prepared copy](../../src/engine/engine-worker.ts). The worker then prepares the next copy. Reset needs no SQL that deletes tables, schemas, or roles.
 
 The engine must save the snapshot after the SQL that runs after the load. The snapshot then contains the complete start state.
 

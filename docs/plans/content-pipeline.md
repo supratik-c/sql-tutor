@@ -1,7 +1,7 @@
 # Content pipeline
 
 **Status:** Draft (2026-12-24). Changed on 2026-12-30: a separate part now loads the sample databases.
-**Needs:** [result-check.md](result-check.md), because the pipeline uses the same check
+**Needs:** the result check ([complete](README.md#tracker)), because the pipeline uses the same check
 **Decisions:** [ADR 0004](../adrs/0004-content-pipeline.md), [ADR 0007](../adrs/0007-lesson-format.md)
 
 ## Goal

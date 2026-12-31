@@ -1,6 +1,6 @@
 # 0010: Difference view
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-29: removed the comparison with hidden data.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: removed the comparison with hidden data. Changed on 2026-12-31: added the rule for a wrong column.
 
 ## Context
 
@@ -29,6 +29,8 @@ It makes these comparisons in order, and shows only the first problem:
 5. Are rows missing, extra, or repeated?
 6. If the question asks for an order, is the order correct or reversed?
 
+A column is wrong only if its name and its values both differ from the solution. If the site uses only the values, a wrong `WHERE` can look like a wrong column.
+
 For questions that change data, the site compares the rows of each table in the same way.
 
 ## Alternatives
@@ -39,4 +41,5 @@ For questions that change data, the site compares the rows of each table in the 
 ## Consequences
 
 - The view shows some expected rows. A learner can copy these values into a query, and the answer then passes. [ADR 0002](0002-answer-checking.md) accepts this risk.
+- If an answer has a column alias and also a wrong `WHERE`, the site can still report a wrong column. The owner accepted this limit for now. It never changes the decision if an answer is correct.
 - Long results need a limit on the number of rows in the view.
