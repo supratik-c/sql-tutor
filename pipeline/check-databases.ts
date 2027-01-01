@@ -1,24 +1,30 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { messages, PGlite } from '@electric-sql/pglite'
+import { saveSnapshot } from '../src/engine/copy-database.ts'
 import { copyTable, createTables } from '../src/engine/load-database.ts'
+import { describeError, unknownFile, type Problem } from './problem.ts'
 
-export interface Problem {
-  file: string
-  message: string
-}
-
-/** Loads each sample database in the folder. Returns the problems, or an empty list. */
-export async function checkDatabases(folder: string): Promise<Problem[]> {
+/**
+ * Loads each sample database in the folder.
+ * Returns a snapshot of each correct database, and the problems of the others. The keys are the folder names.
+ */
+export async function checkDatabases(
+  folder: string,
+): Promise<{ snapshots: Map<string, Blob>; problems: Problem[] }> {
+  const snapshots = new Map<string, Blob>()
   const problems: Problem[] = []
   for (const entry of await readdir(folder, { withFileTypes: true })) {
     const path = join(folder, entry.name)
-    problems.push(...(entry.isDirectory() ? await checkDatabase(path) : [unknownFile(path)]))
+    const result = entry.isDirectory() ? await checkDatabase(path) : [unknownFile(path)]
+    if (result instanceof Blob) snapshots.set(entry.name, result)
+    else problems.push(...result)
   }
-  return problems
+  return { snapshots, problems }
 }
 
-async function checkDatabase(folder: string): Promise<Problem[]> {
+/** Returns a snapshot, or the problems. */
+async function checkDatabase(folder: string): Promise<Blob | Problem[]> {
   const schemaFile = join(folder, 'schema.sql')
   const csvFile = (table: string) => join(folder, 'data', `${table}.csv`)
 
@@ -47,16 +53,11 @@ async function checkDatabase(folder: string): Promise<Problem[]> {
       // Read bytes, not text. Node.js replaces incorrect UTF-8 text without an error.
       await copyTable(db, table, new Blob([await readFile(file)]))
     }
+    return await saveSnapshot(db)
   } catch (error) {
     if (!(error instanceof messages.DatabaseError)) throw error
-    // PostgreSQL gives the line in "where", and the key of a foreign key error in "detail".
-    problems.push({ file, message: [error.message, error.detail, error.where].filter(Boolean).join('\n  ') })
+    return [{ file, message: describeError(error) }]
   } finally {
     await db.close()
   }
-  return problems
-}
-
-function unknownFile(file: string): Problem {
-  return { file, message: 'The file is not permitted here.' }
 }

@@ -59,7 +59,7 @@ Lesson content (built files) ──> Lesson UI ──> Progress store (localStor
 | [Checker](../src/checker/) | Decides if an answer is correct, and explains the difference | [ADR 0002](adrs/0002-answer-checking.md) |
 | Progress store | Keeps the progress of the learner | [ADR 0003](adrs/0003-progress-storage.md) |
 | [Content pipeline](../pipeline/) | Validates, tests, and compiles the content files | [ADR 0004](adrs/0004-content-pipeline.md) |
-| Lesson content | Defines the lessons, questions, and hints | [ADR 0007](adrs/0007-lesson-format.md) |
+| [Lesson content](../content/lessons/) | Defines the lessons, questions, and hints | [ADR 0007](adrs/0007-lesson-format.md) |
 | [Site build](../vite.config.ts) | Creates the static site | [ADR 0005](adrs/0005-site-build.md) |
 | [Lesson UI](../src/ui/) | Shows lessons, editor, results, and progress | [ADR 0006](adrs/0006-ui-library.md) (library), [ADR 0008](adrs/0008-run-and-submit.md) (buttons), [ADR 0009](adrs/0009-table-panel.md) (table panel), [ADR 0010](adrs/0010-difference-view.md) (difference view), [ADR 0012](adrs/0012-folder-structure.md) (pages and styles) |
 | Hosting | Serves static files | [ADR 0011](adrs/0011-hosting.md) |
@@ -69,7 +69,7 @@ When code exists, add a link from each part to its main folder.
 
 ## Proposed curriculum
 
-1. Read one table: `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, and `NULL`.
+1. Read one table: `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, and `NULL`. The lessons on `SELECT` and `LIMIT` exist in [content/lessons/](../content/lessons/).
 2. Summarise: aggregate functions, `GROUP BY`, and `HAVING`.
 3. Combine tables: inner joins, outer joins, and subqueries.
 4. Analyse: dates, `CASE`, common table expressions, window functions, and statistics functions. The lesson on dates uses the wrong ages in the `student` table.

@@ -1,29 +1,18 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { afterEach, beforeEach, expect, test } from 'vitest'
+import { relative } from 'node:path'
+import { expect, test } from 'vitest'
 import { checkDatabases } from '../../pipeline/check-databases'
+import { createFolder } from './create-folder'
 
 // Each start of PGlite needs about 2 seconds.
 const TIMEOUT_MS = 30_000
 
-let folder: string
-
-beforeEach(async () => {
-  folder = await mkdtemp(join(tmpdir(), 'databases-'))
-})
-
-afterEach(() => rm(folder, { recursive: true }))
-
 /** Writes the files of one database, and returns the problems with paths relative to that database. */
 async function check(files: Record<string, string | Uint8Array>) {
-  const database = join(folder, 'shop')
-  for (const [name, content] of Object.entries(files)) {
-    await mkdir(dirname(join(database, name)), { recursive: true })
-    await writeFile(join(database, name), content)
-  }
-  const problems = await checkDatabases(folder)
-  return problems.map(({ file, message }) => ({ file: file.replace(`${database}/`, ''), message }))
+  const folder = await createFolder(
+    Object.fromEntries(Object.entries(files).map(([path, content]) => [`shop/${path}`, content])),
+  )
+  const { problems } = await checkDatabases(folder)
+  return problems.map(({ file, message }) => ({ file: relative(`${folder}/shop`, file), message }))
 }
 
 test('loads a table after the table that it refers to', { timeout: TIMEOUT_MS }, async () => {

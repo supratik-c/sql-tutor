@@ -1,0 +1,21 @@
+title: Items
+database: shop
+questions:
+  - id: all-items
+    tables: [item]
+    task: Show the `item` table.
+    solution: SELECT * FROM item
+    check: { type: result }
+    hints:
+      - First hint
+      - Second hint
+    wrong_answers:
+      - SELECT name FROM item
+  - id: item-names
+    tables: [item]
+    task: Show the names.
+    solution: SELECT name FROM item
+    check: { type: result }
+    hints: []
+    wrong_answers:
+      - SELECT price FROM item

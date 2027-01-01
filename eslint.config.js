@@ -17,7 +17,7 @@ function restrict(files, ...patterns) {
 }
 
 export default defineConfig(
-  globalIgnores(['.claude/worktrees', 'dist', 'playwright-report', 'test-results']),
+  globalIgnores(['.claude/worktrees', 'dist', 'dist-test', 'playwright-report', 'test-results']),
   js.configs.recommended,
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,

@@ -1,0 +1,14 @@
+.editor {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-block: var(--space-small);
+  padding: var(--space-small);
+  font-family: var(--font-code);
+  font-size: 1rem;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-small);
+}

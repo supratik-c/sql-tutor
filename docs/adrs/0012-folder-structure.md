@@ -1,6 +1,6 @@
 # 0012: Folder structure and styles
 
-**Status:** Accepted (2026-12-29)
+**Status:** Accepted (2026-12-29). Changed on 2026-12-31: added `tests/fixtures/`.
 
 ## Context
 
@@ -35,6 +35,7 @@ src/
 tests/
   unit/              fast tests in Node.js
   e2e/               tests that need a real browser
+  fixtures/          invented content for the browser tests
 ```
 
 - Create a folder when its first file exists.

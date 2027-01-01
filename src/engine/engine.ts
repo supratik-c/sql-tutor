@@ -1,6 +1,7 @@
-import type { SampleDatabase, WorkerAnswer, WorkerRequest } from './engine-worker'
+import type { ResultQuestion, SampleDatabase } from '../content/site-content'
+import type { WorkerAnswer, WorkerRequest } from './engine-worker'
 import type { QueryResult } from './run-query'
-import type { ResultQuestion, SubmitResult } from './submit'
+import type { SubmitResult } from './submit'
 
 /** `restarted` means that the database is in the start state again, and that all changes are lost. */
 export interface Restarted {

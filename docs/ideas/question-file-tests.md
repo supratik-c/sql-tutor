@@ -1,4 +1,4 @@
-# Tests in the question file
+# Tests in a question
 
 A question can contain its own tests for `CREATE` and `ALTER`. The automatic check in [ADR 0002](../adrs/0002-answer-checking.md) is sufficient for most questions. These tests can add a special rule or a better message:
 

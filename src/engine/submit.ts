@@ -1,14 +1,7 @@
 import type { PGliteInterface } from '@electric-sql/pglite'
 import { compareResults, type Difference } from '../checker/compare-results.ts'
+import type { ResultQuestion } from '../content/site-content.ts'
 import { runQuery, type QueryResult } from './run-query.ts'
-
-/** A question with a `result` check. */
-export interface ResultQuestion {
-  /** The reference solution. */
-  solution: string
-  /** Columns of the solution. Without them, the row order is not important. */
-  orderBy?: string[]
-}
 
 export type SubmitResult =
   | { status: 'correct' }

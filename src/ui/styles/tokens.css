@@ -1,4 +1,18 @@
 :root {
   --font-body: system-ui, sans-serif;
+  --font-code: ui-monospace, monospace;
+
+  --space-small: 0.5rem;
   --space-page: 1rem;
+  --space-large: 2rem;
+  --width-page: 48rem;
+
+  --color-border: #c8ccd2;
+  --color-code-background: #f2f4f7;
+  --color-accent: #1f5fbf;
+  --color-on-accent: #ffffff;
+  --color-correct: #1a7f37;
+  --color-correct-background: #e6f6ea;
+  --color-wrong: #b35900;
+  --color-wrong-background: #fdf1e3;
 }
