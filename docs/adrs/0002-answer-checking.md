@@ -1,6 +1,6 @@
 # 0002: Answer checks
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-29: the check uses only one data set. Changed on 2026-12-31: a copy supplies the start state, and the setup of the question runs on each copy.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-29: the check uses only one data set. Changed on 2026-12-31: a copy supplies the start state, and the setup of the question runs on each copy. Changed on 2027-01-01: added the limit for `LIMIT`, from the plan of the first lessons.
 
 ## Context
 
@@ -35,4 +35,5 @@ Rules for the result check:
 - An automated test can run every reference solution in Node.js, because PGlite also runs there.
 - The checker must build the [start state of the question](0007-lesson-format.md) before each check. A rollback is not safe, because the learner can run `COMMIT`. On the site, each check uses a new copy of the sample database, and runs the setup of the question on it. [ADR 0008](0008-run-and-submit.md#consequences) describes the cost.
 - An answer that is correct only by chance passes. For example, `WHERE id = 37` passes if the task asks for the students from one city, and only student 37 lives there. The owner accepts this risk.
+- If a task asks for any 5 rows, the check accepts only the 5 rows of the solution. It rejects `ORDER BY name LIMIT 5`. We accept this limit, because the learner does not know `ORDER BY` in that lesson.
 - The solutions are visible in the source of the page. This is acceptable for a learning tool.

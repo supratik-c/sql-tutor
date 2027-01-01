@@ -1,7 +1,7 @@
 # Accessibility
 
 **Status:** Draft (2026-12-31). This is the main list of ideas for accessibility. Add the details before you ask for approval.
-**Needs:** the [lesson page](lesson-page.md)
+**Needs:** the lesson page ([complete](README.md#tracker))
 **Decisions:** [ADR 0006](../adrs/0006-ui-library.md), [ADR 0012](../adrs/0012-folder-structure.md)
 
 ## Goal
