@@ -48,8 +48,8 @@ The order of the stages is a proposal. "No plan" means that somebody must write 
 | 1. Foundation | Content pipeline: check of the lesson files and their SQL | Done | [pipeline/](../../pipeline/), [lesson-file.ts](../../src/content/lesson-file.ts) |
 | 2. First lessons | `student` table | Done | [schema.sql](../../content/databases/university/schema.sql), [student.csv](../../content/databases/university/data/student.csv) |
 | 2. First lessons | `course` table | Done | [schema.sql](../../content/databases/university/schema.sql), [course.csv](../../content/databases/university/data/course.csv) |
-| 2. First lessons | Lessons on `SELECT` and `LIMIT` | In progress | [first-lessons.md](first-lessons.md) |
-| 2. First lessons | Lesson page, first version: content for the site, Run, Submit, Reset, pages of rows, hints, and links to the lessons | In progress | [lesson-page.md](lesson-page.md) |
+| 2. First lessons | Lessons on `SELECT` and `LIMIT` | Done | [01-select](../../content/lessons/01-select/), [02-limit](../../content/lessons/02-limit/) |
+| 2. First lessons | Lesson page, first version: content for the site, Run, Submit, Reset, pages of rows, hints, and links to the lessons | Done | [lesson/](../../src/ui/pages/lesson/), [content-plugin.ts](../../pipeline/content-plugin.ts) |
 | 2. First lessons | Editor with SQL support | No plan | |
 | 2. First lessons | Difference view | No plan | |
 | 2. First lessons | Table panel, first design stage | No plan | |
@@ -67,10 +67,10 @@ These notes help the author of each plan. A proposal is not a decision, so ask t
 
 | Feature | Decisions | Proposals and questions |
 | --- | --- | --- |
-| Editor | [ADR 0006](../adrs/0006-ui-library.md) | **Proposal:** use CodeMirror. It added about 141 KB in our test. It replaces the plain text box of the [lesson page](lesson-page.md). |
+| Editor | [ADR 0006](../adrs/0006-ui-library.md) | **Proposal:** use CodeMirror. It added about 141 KB in our test. It replaces the plain text box of the [lesson page](../../src/ui/pages/lesson/). |
 | Difference view | [ADR 0010](../adrs/0010-difference-view.md) | **Question:** how many rows does the view show? A test version of the messages gave the correct message in all our test cases. |
 | Table panel | [ADR 0009](../adrs/0009-table-panel.md) | The first version is design stage 1. The engine needs a new operation that returns the table structure. |
 | Home page | [ADR 0003](../adrs/0003-progress-storage.md), [ADR 0012](../adrs/0012-folder-structure.md#pages) | **Proposal:** add a control that deletes the saved progress. |
-| Next lessons | [ADR 0007](../adrs/0007-lesson-format.md) | **Limit:** the site stops a Submit after the time in `src/config.ts`, but the pipeline has no time limit. A slow solution can therefore pass the pipeline and fail on the site. The current solutions need only milliseconds. **Decided:** the plan of each lesson verifies that the tables contain the data that the lesson needs. The owner did not confirm the [curriculum](../product-index.md#proposed-curriculum). |
+| Next lessons | [ADR 0007](../adrs/0007-lesson-format.md) | **Limit:** the site stops a Submit after the time in `src/config.ts`, but the pipeline has no time limit. A slow solution can therefore pass the pipeline and fail on the site. The current solutions need only milliseconds. **Limit:** the engine cannot change its sample database, so the pipeline rejects a lesson that uses a second one. **Decided:** the plan of each lesson verifies that the tables contain the data that the lesson needs. The owner did not confirm the [curriculum](../product-index.md#proposed-curriculum). |
 | Cloudflare | [ADR 0011](../adrs/0011-hosting.md) | The owner must register the domain. **Question:** does the site need a `404.html`? Without this file, [Cloudflare Pages returns `index.html`](https://developers.cloudflare.com/pages/configuration/serving-pages/) for an unknown path. **Question:** does the public site need a page for privacy, licences, and contact? |
 | Data changes | [ADR 0002](../adrs/0002-answer-checking.md), [ADR 0008](../adrs/0008-run-and-submit.md) | **Idea, not accepted:** [tests in a question](../ideas/question-file-tests.md). **Question:** after an SQL error in a transaction, the engine runs `ROLLBACK`, which also removes the changes from earlier Runs since `BEGIN`. What does the site tell the learner? **Missing messages:** [ADR 0008](../adrs/0008-run-and-submit.md#edge-cases) requires three messages that the first lesson page does not have. The site must suggest Reset after an "already exists" error. It must explain that one failed statement cancels the others in a Run. It must also explain that Submit tests only the SQL in the editor. |

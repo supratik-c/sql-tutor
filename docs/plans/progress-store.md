@@ -1,7 +1,7 @@
 # Progress store
 
 **Status:** Draft (2026-12-31). This is an outline. Add the details before you ask for approval.
-**Needs:** the [lesson page](lesson-page.md)
+**Needs:** the lesson page ([complete](README.md#tracker))
 **Decisions:** [ADR 0003](../adrs/0003-progress-storage.md), [ADR 0007](../adrs/0007-lesson-format.md), [ADR 0011](../adrs/0011-hosting.md), [ADR 0012](../adrs/0012-folder-structure.md)
 
 **Before you build this plan, finalise the `id` of each question with the owner.** The owner accepted the current values only for now. The store saves the progress under the `id`, so a later change loses the progress of that question. Until this store exists, a change has no effect on learners.

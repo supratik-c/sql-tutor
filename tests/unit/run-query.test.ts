@@ -53,3 +53,10 @@ test('repairs a failed transaction', async () => {
   expect(await runQuery(db, 'SELECT nme')).toMatchObject({ status: 'sql-error' })
   expect(await runQuery(db, 'SELECT 1 AS a')).toMatchObject({ status: 'rows' })
 })
+
+test('rejects if the database stops during a query', { timeout: TIMEOUT_MS }, async () => {
+  // This recursion stops PGlite, so the test needs its own database.
+  const broken = await PGlite.create()
+  await broken.exec("CREATE FUNCTION endless(n int) RETURNS int LANGUAGE sql AS 'SELECT endless(n + 1)'")
+  await expect(runQuery(broken, 'SELECT 1 AS a; SELECT endless(1)')).rejects.toThrow('stopped')
+})
