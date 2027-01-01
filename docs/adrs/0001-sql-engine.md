@@ -1,6 +1,6 @@
 # 0001: SQL engine
 
-**Status:** Accepted (2026-12-24). Changed on 2026-12-30: added the download of the engine files, and the start time for the first learner. Changed on 2026-12-31: added the fault of `clone()`.
+**Status:** Accepted (2026-12-24). Changed on 2026-12-30: added the download of the engine files, and the start time for the first learner. Changed on 2026-12-31: added the fault of `clone()`. Changed on 2027-01-01: added the fault of `exec()`.
 
 ## Context
 
@@ -38,4 +38,5 @@ Use PGlite in a Web Worker. It is the only candidate that passed every test in t
 - The browser can cache the files, but the engine must start again on each full page load. The site must start it while the learner reads. See [ADR 0005](0005-site-build.md). On the computer of the first learner, the published site needed 5.1 seconds, measured on 2026-12-30.
 - PGlite ignored `statement_timeout` in our test. To stop a slow query, the page must terminate the worker and start a new one. This took about 1.7 seconds.
 - If PGlite 0.6.4 downloads its `.wasm` files and a download fails, its start never ends and gives no error. Our worker therefore downloads and compiles these files itself. `clone()` ignores our files and has the same fault, so do not use it. To copy a database, load a snapshot into a new PGlite database and supply our files.
+- Some SQL stops PGlite, such as a function that calls itself without an end. `exec()` of PGlite 0.6.4 then gives no error, and all later queries return nothing. Our engine therefore reads the messages from PostgreSQL directly. If the last message is missing, the engine restarts.
 - PostgreSQL has its own surprises. For example, `LIKE` is case-sensitive. The lessons must explain them.
